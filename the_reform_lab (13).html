@@ -1,0 +1,2048 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>The Reform Lab - Reformer & Mat Pilates</title>
+
+    <!-- Dynamic PWA Meta -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Reform Lab">
+    <meta name="theme-color" content="#518A82">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        peach: {
+                            50: '#fef6f3',
+                            100: '#fdebe4',
+                            400: '#f79b7f',
+                            500: '#F27854',
+                            600: '#d95a34'
+                        },
+                        sage: {
+                            50: '#f4f8f7',
+                            100: '#e4efed',
+                            400: '#7bb2aa',
+                            500: '#518A82',
+                            600: '#43736d'
+                        },
+                        mint: {
+                            100: '#e6f9f1',
+                            500: '#51CF99',
+                            600: '#38b881'
+                        },
+                        ivory: {
+                            50: '#FAF7F2',
+                            100: '#F5F0E8',
+                            200: '#EAE3D7',
+                            300: '#DCD3C5',
+                            800: '#5A5650',
+                            900: '#2B2D2B'
+                        },
+                        darkbg: {
+                            800: '#1F1E1C',
+                            900: '#141413'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #FAF7F2;
+            color: #2B2D2B;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .dark body {
+            background-color: #141413;
+            color: #FAF7F2;
+        }
+
+        .pt-safe { padding-top: max(1rem, env(safe-area-inset-top)); }
+        .pb-safe { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+
+        input, select, textarea {
+            font-size: 16px !important;
+        }
+
+        @keyframes carriageGlide {
+            0%, 100% { transform: translateX(0px); }
+            50% { transform: translateX(-28px); }
+        }
+
+        @keyframes humanBreath {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-1.5px) scale(1.02); }
+        }
+
+        .anim-carriage-glide { animation: carriageGlide 3.5s ease-in-out infinite; }
+        .anim-human-breath { animation: humanBreath 3.5s ease-in-out infinite; }
+
+        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #EAE3D7; border-radius: 9999px; }
+        .dark ::-webkit-scrollbar-thumb { background: #3A3835; }
+        ::-webkit-scrollbar-thumb:hover { background: #518A82; }
+        .scrollbar-none::-webkit-scrollbar { display: none; }
+        .scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="h-full flex flex-col antialiased selection:bg-peach-100 selection:text-peach-600 pb-20 sm:pb-6">
+
+    <!-- Header Navigation Bar -->
+    <header class="bg-white dark:bg-darkbg-800 border-b border-ivory-200 dark:border-stone-800 sticky top-0 z-30 shadow-sm transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+            
+            <div class="flex items-center space-x-3 flex-shrink-0">
+                <div class="w-10 h-10 rounded-2xl bg-sage-50 dark:bg-sage-600/20 border border-sage-200 dark:border-sage-500/30 flex items-center justify-center p-1 shadow-sm">
+                    <svg viewBox="0 0 100 100" class="w-full h-full text-sage-600 dark:text-sage-400 fill-current">
+                        <path d="M 12 18 H 58 V 25 H 41 V 68 H 31 V 25 H 12 Z"/>
+                        <path d="M 36 30 H 62 C 72 30 78 36 78 44 C 78 52 70 56 60 56 H 48 V 49 H 58 C 65 49 70 47 70 43 C 70 38 65 36 58 36 H 44 V 62 C 44 60 48 55 58 55 C 68 55 76 60 84 72 L 75 76 C 68 66 62 62 55 62 H 48 Z"/>
+                        <path d="M 44 52 H 52 V 76 H 88 V 83 H 44 Z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-xs sm:text-base font-black tracking-tight text-ivory-900 dark:text-ivory-50 leading-none">THE REFORM LAB</h1>
+                    <p class="text-[8px] sm:text-[10px] font-extrabold text-sage-600 dark:text-sage-400 tracking-wider mt-0.5 uppercase">MOVE &bull; STRONGER &bull; FURTHER</p>
+                </div>
+            </div>
+
+            <div class="hidden sm:flex items-center bg-ivory-100 dark:bg-stone-800 p-1 rounded-2xl border border-ivory-200 dark:border-stone-700">
+                <button id="hdr-equip-reformer" onclick="window.setEquipmentMode('reformer')" class="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-black transition bg-sage-500 text-white shadow-sm min-h-[36px]">
+                    <span>Reformer</span>
+                </button>
+                <button id="hdr-equip-mat" onclick="window.setEquipmentMode('mat')" class="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-black transition text-ivory-800 dark:text-ivory-200 hover:text-ivory-900 min-h-[36px]">
+                    <span>Mat</span>
+                </button>
+            </div>
+
+            <div class="hidden sm:flex items-center space-x-2">
+                <button onclick="window.openProfileModal()" class="flex items-center space-x-2 px-3 py-2 rounded-xl bg-ivory-50 dark:bg-stone-800 border border-ivory-200 dark:border-stone-700 hover:border-peach-400 transition text-xs font-bold text-ivory-800 dark:text-ivory-200 min-h-[38px]" title="Workout Preferences">
+                    <i data-lucide="sliders" class="w-4 h-4 text-peach-500 flex-shrink-0"></i>
+                    <span>Preferences</span>
+                    <span id="profile-badge-text" class="capitalize bg-peach-100 dark:bg-peach-500/20 text-peach-600 dark:text-peach-400 px-1.5 py-0.5 rounded-md text-[10px] font-extrabold">Level 2</span>
+                </button>
+
+                <button id="btn-audio-toggle" onclick="window.toggleAudioMode()" class="p-2 rounded-xl bg-peach-50 dark:bg-peach-500/20 text-peach-600 dark:text-peach-400 border border-peach-100 dark:border-peach-500/30 hover:bg-peach-100 transition min-h-[38px] min-w-[38px] flex items-center justify-center" title="Toggle Voice Cues">
+                    <i data-lucide="volume-2" class="w-4 h-4"></i>
+                </button>
+
+                <button onclick="window.startWorkout()" class="px-3.5 py-2 rounded-xl bg-peach-500 text-white font-extrabold text-xs hover:bg-peach-600 transition shadow-md shadow-peach-500/20 flex items-center space-x-1.5 min-h-[38px]">
+                    <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                    <span>Start Session</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-4 space-y-4 pb-28 sm:pb-6">
+
+        <!-- Date Ribbon -->
+        <div id="date-ribbon-container" class="flex items-center space-x-2 overflow-x-auto pb-1 scrollbar-none"></div>
+
+        <!-- Dynamic Daily Quote Banner -->
+        <div class="bg-sage-500 dark:bg-sage-600 rounded-3xl p-4 sm:p-5 text-white shadow-xl shadow-sage-500/15 relative overflow-hidden flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+            <div class="space-y-1 sm:space-y-1.5 max-w-2xl z-10">
+                <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-[10px] sm:text-[11px] font-bold tracking-wide">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-peach-100"></i>
+                    <span id="banner-equipment-label" class="uppercase">DAILY MOTIVATION & MINDFULNESS</span>
+                </div>
+                <blockquote id="daily-quote-text" class="text-xs sm:text-base font-semibold italic text-ivory-50 leading-relaxed">
+                    "Contrology develops the body uniformly, corrects wrong postures, restores physical vitality, and elevates the spirit."
+                </blockquote>
+                <p id="daily-quote-author" class="text-[9px] sm:text-xs font-bold text-ivory-200 uppercase tracking-widest">&mdash; Joseph Pilates</p>
+            </div>
+            <div class="absolute -right-10 -bottom-10 opacity-10 pointer-events-none">
+                <i data-lucide="activity" class="w-64 h-64 text-white"></i>
+            </div>
+        </div>
+
+        <!-- View Switcher Tabs -->
+        <div class="hidden sm:flex items-center justify-between border-b border-ivory-200 dark:border-stone-800 pb-3 gap-3">
+            <nav class="flex space-x-2 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
+                <button id="tab-daily" onclick="window.switchView('daily')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition bg-peach-500 text-white shadow-sm flex-shrink-0 min-h-[38px]">
+                    Daily Routine
+                </button>
+                <button id="tab-library" onclick="window.switchView('library')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition text-ivory-800 dark:text-ivory-200 hover:bg-ivory-100 dark:hover:bg-stone-800 flex-shrink-0 min-h-[38px]">
+                    Repertoire Library
+                </button>
+                <button id="tab-builder" onclick="window.switchView('builder')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition text-ivory-800 dark:text-ivory-200 hover:bg-ivory-100 dark:hover:bg-stone-800 flex-shrink-0 min-h-[38px]">
+                    Custom Workout
+                </button>
+            </nav>
+        </div>
+
+        <!-- VIEW 1: DAILY ROUTINE BOARD -->
+        <div id="view-daily" class="space-y-6">
+            <div id="routine-cards-container" class="space-y-4 sm:space-y-6">
+                <!-- Data loading state or error message will appear here -->
+                <div class="p-8 text-center text-ivory-800 dark:text-ivory-200">Initializing workout engine...</div>
+            </div>
+        </div>
+
+        <!-- VIEW 2: REPERTOIRE LIBRARY (TABLE FORMAT) -->
+        <div id="view-library" class="hidden space-y-4 sm:space-y-6">
+            <div class="bg-white dark:bg-darkbg-800 rounded-3xl p-4 sm:p-5 border border-ivory-200 dark:border-stone-800 space-y-4 shadow-sm">
+                
+                <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
+                    <div class="relative flex-1">
+                        <i data-lucide="search" class="w-4 h-4 text-ivory-800 dark:text-ivory-300 absolute left-3.5 top-3"></i>
+                        <input type="text" id="library-search" onkeyup="window.filterLibrary()" placeholder="Search movements, cues, or props..." class="w-full pl-10 pr-4 py-2 text-xs font-semibold bg-ivory-50 dark:bg-stone-800 border border-ivory-200 dark:border-stone-700 dark:text-white rounded-xl focus:outline-none focus:border-peach-500">
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        <div>
+                            <select id="library-app-filter" onchange="window.filterLibrary()" class="w-full text-xs font-bold bg-ivory-50 dark:bg-stone-800 border border-ivory-200 dark:border-stone-700 rounded-xl px-3 py-2 text-ivory-900 dark:text-ivory-100 focus:outline-none min-h-[38px]">
+                                <option value="all">Apparatus: All</option>
+                                <option value="reformer">Reformer Bed</option>
+                                <option value="mat">Mat Pilates</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <select id="library-cat-filter" onchange="window.filterLibrary()" class="w-full text-xs font-bold bg-ivory-50 dark:bg-stone-800 border border-ivory-200 dark:border-stone-700 rounded-xl px-3 py-2 text-ivory-900 dark:text-ivory-100 focus:outline-none min-h-[38px]">
+                                <option value="all">Category: All</option>
+                                <option value="Footwork">Footwork</option>
+                                <option value="Abs/Core">Abs/Core</option>
+                                <option value="Arms & Upper Body">Arms & Upper Body / Arms</option>
+                                <option value="Legs & Glutes">Legs & Glutes</option>
+                                <option value="Bridging">Bridging</option>
+                                <option value="Feet in Straps">Feet in Straps</option>
+                                <option value="Side Lying Series">Side Lying</option>
+                                <option value="Kneeling Series">Kneeling</option>
+                                <option value="Plank Series">Planks</option>
+                                <option value="Standing Series">Standing</option>
+                                <option value="Elephant Series">Elephant</option>
+                                <option value="Short Box Series">Short Box</option>
+                                <option value="Long Box Series">Long Box</option>
+                                <option value="Jumpboard">Jumpboard</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <select id="library-lvl-filter" onchange="window.filterLibrary()" class="w-full text-xs font-bold bg-ivory-50 dark:bg-stone-800 border border-ivory-200 dark:border-stone-700 rounded-xl px-3 py-2 text-ivory-900 dark:text-ivory-100 focus:outline-none min-h-[38px]">
+                                <option value="all">Level: All</option>
+                                <option value="beginner">Level 1 (Beginner)</option>
+                                <option value="intermediate">Level 2 (Interm.)</option>
+                                <option value="advanced">Level 3 (Advanced)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <select id="library-prop-filter" onchange="window.filterLibrary()" class="w-full text-xs font-bold bg-ivory-50 dark:bg-stone-800 border border-ivory-200 dark:border-stone-700 rounded-xl px-3 py-2 text-ivory-900 dark:text-ivory-100 focus:outline-none min-h-[38px]">
+                                <option value="all">Prop: All</option>
+                                <option value="None">None (Bodyweight)</option>
+                                <option value="Box">Box / Riser</option>
+                                <option value="Jumpboard">Jumpboard</option>
+                                <option value="Yoga Ball">Yoga Ball</option>
+                                <option value="Magic Circle">Magic Circle</option>
+                                <option value="Yoga Block">Yoga Block</option>
+                                <option value="Resistance Band">Resistance Band</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between text-xs font-bold text-ivory-800 dark:text-ivory-300 gap-2 pt-2 border-t border-ivory-100 dark:border-stone-700/60">
+                    <span id="library-count-indicator" class="text-peach-600 dark:text-peach-400 font-extrabold">Loading exercises...</span>
+                    
+                    <div class="flex items-center space-x-2">
+                        <button id="btn-admin-add" onclick="window.openAddExerciseModal()" class="hidden px-3 py-1.5 rounded-xl bg-mint-500 hover:bg-mint-600 text-white font-extrabold text-xs transition shadow-sm flex items-center space-x-1">
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                            <span>Add Exercise</span>
+                        </button>
+                        <button id="btn-admin-toggle" onclick="window.toggleAdminMode()" class="px-3 py-1.5 rounded-xl bg-ivory-100 dark:bg-stone-800 border border-ivory-200 dark:border-stone-700 hover:border-peach-500 text-ivory-900 dark:text-ivory-100 font-extrabold text-xs transition flex items-center space-x-1.5">
+                            <i data-lucide="lock" class="w-3.5 h-3.5 text-peach-500"></i>
+                            <span id="admin-btn-label">Admin Mode</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Table Container -->
+            <div class="bg-white dark:bg-darkbg-800 rounded-3xl border border-ivory-200 dark:border-stone-800 overflow-hidden shadow-sm">
+                <div class="overflow-x-auto max-h-[70vh]">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead class="bg-ivory-100 dark:bg-stone-800/90 sticky top-0 z-10 text-ivory-900 dark:text-ivory-100 font-extrabold uppercase tracking-wider border-b border-ivory-200 dark:border-stone-700">
+                            <tr>
+                                <th class="p-3">Apparatus</th>
+                                <th class="p-3">Level</th>
+                                <th class="p-3">Category</th>
+                                <th class="p-3">Exercise Name</th>
+                                <th class="p-3">Spring Tension</th>
+                                <th class="p-3">Prop</th>
+                                <th class="p-3">Form & Technique Cue</th>
+                                <th id="th-admin-actions" class="p-3 text-center hidden">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="library-table-body" class="divide-y divide-ivory-100 dark:divide-stone-800 text-ivory-900 dark:text-ivory-100">
+                            <!-- Rows injected via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 3: CUSTOM WORKOUT -->
+        <div id="view-builder" class="hidden space-y-4 sm:space-y-6">
+            <div class="bg-white dark:bg-darkbg-800 rounded-3xl p-4 sm:p-5 border border-ivory-200 dark:border-stone-800 space-y-4 shadow-sm">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                    <div>
+                        <h3 class="text-sm font-extrabold text-ivory-900 dark:text-ivory-50">Build Your Custom Workout</h3>
+                        <p class="text-xs text-ivory-800 dark:text-ivory-300 font-medium">Select movements from your custom spreadsheet bank.</p>
+                    </div>
+                    <button onclick="window.startCustomWorkout()" class="px-4 py-2.5 rounded-xl bg-peach-500 text-white text-xs font-extrabold hover:bg-peach-600 transition shadow-sm flex items-center space-x-1.5 w-full sm:w-auto justify-center min-h-[42px]">
+                        <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                        <span>Play Custom Workout</span>
+                    </button>
+                </div>
+
+                <div id="builder-queue" class="min-h-[72px] bg-ivory-50 dark:bg-stone-800/60 rounded-2xl p-3 border border-ivory-200 dark:border-stone-700 flex flex-wrap items-center gap-2">
+                    <span class="text-xs text-ivory-800 dark:text-ivory-300 font-medium italic w-full text-center">No exercises added yet. Click "+ Add" below.</span>
+                </div>
+            </div>
+
+            <div class="relative w-full max-w-md">
+                <i data-lucide="search" class="w-4 h-4 text-ivory-800 dark:text-ivory-300 absolute left-3.5 top-3"></i>
+                <input type="text" id="builder-search" onkeyup="window.renderBuilderBank()" placeholder="Filter repertoire bank..." class="w-full pl-10 pr-4 py-2 text-xs font-semibold bg-white dark:bg-stone-800 border border-ivory-200 dark:border-stone-700 rounded-xl focus:outline-none focus:border-peach-500 text-ivory-900 dark:text-ivory-100">
+            </div>
+
+            <div id="builder-bank" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+
+    </main>
+
+    <!-- Mobile Bottom Menu -->
+    <div id="mobile-bottom-menu-bar" class="fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-darkbg-800/95 backdrop-blur-md border-t border-ivory-200 dark:border-stone-800 px-2 py-1.5 pb-safe shadow-xl flex sm:hidden items-center justify-around gap-1 transition-colors">
+        <button id="mob-tab-daily" onclick="window.switchView('daily')" class="flex flex-col items-center justify-center space-y-0.5 text-peach-500 font-extrabold transition py-1 px-1.5 min-w-[50px]">
+            <i data-lucide="calendar" class="w-4 h-4"></i>
+            <span class="text-[9px]">Daily</span>
+        </button>
+
+        <button id="mob-tab-library" onclick="window.switchView('library')" class="flex flex-col items-center justify-center space-y-0.5 text-ivory-800 dark:text-ivory-300 hover:text-peach-500 transition py-1 px-1.5 min-w-[50px]">
+            <i data-lucide="book-open" class="w-4 h-4"></i>
+            <span class="text-[9px]">Library</span>
+        </button>
+
+        <button id="mob-tab-builder" onclick="window.switchView('builder')" class="flex flex-col items-center justify-center space-y-0.5 text-ivory-800 dark:text-ivory-300 hover:text-peach-500 transition py-1 px-1.5 min-w-[50px]">
+            <i data-lucide="wrench" class="w-4 h-4"></i>
+            <span class="text-[9px]">Custom</span>
+        </button>
+
+        <button onclick="window.openProfileModal()" class="p-2 rounded-xl bg-ivory-50 dark:bg-stone-800 border border-ivory-200 dark:border-stone-700 text-ivory-800 dark:text-ivory-200 min-h-[38px] min-w-[38px] flex items-center justify-center" title="Workout Preferences">
+            <i data-lucide="sliders" class="w-4 h-4 text-peach-500"></i>
+        </button>
+
+        <button onclick="window.startWorkout()" class="px-3 py-2 rounded-xl bg-peach-500 text-white font-black text-xs hover:bg-peach-600 transition shadow-md shadow-peach-500/20 flex items-center justify-center space-x-1 min-h-[38px]">
+            <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i>
+            <span>Start</span>
+        </button>
+    </div>
+
+    <!-- Full Screen Interactive Workout Player -->
+    <div id="view-player" class="fixed inset-0 z-50 bg-ivory-50 dark:bg-darkbg-900 flex flex-col hidden text-ivory-900 dark:text-white pt-safe pb-safe transition-colors duration-300">
+        <div class="h-14 sm:h-16 border-b border-ivory-200 dark:border-white/10 px-3 sm:px-6 flex items-center justify-between">
+            <div class="flex items-center space-x-2 sm:space-x-3">
+                <span id="player-block-badge" class="px-2.5 py-1 rounded-full bg-peach-500 text-white font-extrabold text-[10px] sm:text-xs uppercase tracking-wider">
+                    Block 1
+                </span>
+                <span id="player-step-counter" class="text-xs font-bold text-ivory-800 dark:text-ivory-300">Move 1 / 20</span>
+            </div>
+            <div class="flex items-center space-x-2">
+                <button onclick="window.exitWorkout()" class="p-2 rounded-xl bg-ivory-200 dark:bg-white/10 hover:bg-ivory-300 dark:hover:bg-white/20 transition text-ivory-900 dark:text-white min-h-[40px] min-w-[40px] flex items-center justify-center">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="flex-1 max-w-4xl w-full mx-auto p-3 sm:p-6 flex flex-col justify-between space-y-3 sm:space-y-4 overflow-y-auto">
+
+            <div id="side-swap-overlay" class="hidden bg-peach-500 text-white px-3 py-2 rounded-2xl text-center font-black text-[11px] sm:text-xs uppercase tracking-widest animate-pulse shadow-lg border border-peach-400">
+                &sharp; 10s SIDE SWAP BUFFER &mdash; CHANGE SIDES NOW
+            </div>
+
+            <div id="player-vector-container" class="bg-white dark:bg-white/5 border border-ivory-200 dark:border-white/10 rounded-3xl p-2 sm:p-4 flex flex-col items-center justify-center min-h-[160px] sm:min-h-[200px] relative overflow-hidden shadow-sm"></div>
+
+            <div id="player-spotify-container" class="w-full hidden">
+                <iframe id="player-spotify-iframe" style="border-radius:12px" width="100%" height="80" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            </div>
+
+            <div class="text-center space-y-1 sm:space-y-2">
+                <p id="player-category-name" class="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-peach-500 dark:text-peach-400">Footwork</p>
+                <h2 id="player-exercise-title" class="text-lg sm:text-2xl font-black tracking-tight text-ivory-900 dark:text-white">Footwork</h2>
+                
+                <div class="flex items-center justify-center space-x-2 sm:space-x-3 text-[11px] sm:text-xs font-bold text-ivory-800 dark:text-ivory-200">
+                    <span id="player-spring-badge" class="px-2.5 py-1 rounded-lg bg-ivory-100 dark:bg-white/10 border border-ivory-200 dark:border-white/15 text-peach-600 dark:text-peach-300">2 Red Springs</span>
+                    <span id="player-prop-badge" class="px-2.5 py-1 rounded-lg bg-ivory-100 dark:bg-white/10 border border-ivory-200 dark:border-white/15 inline-flex items-center space-x-1.5">
+                        <i data-lucide="check" class="w-3.5 h-3.5 text-mint-500"></i>
+                        <span>Prop: None</span>
+                    </span>
+                </div>
+
+                <div class="bg-white dark:bg-white/5 border border-ivory-200 dark:border-white/10 rounded-2xl p-3 text-left space-y-1 max-w-2xl mx-auto shadow-sm">
+                    <div class="text-[10px] uppercase font-bold text-sage-600 dark:text-sage-400 tracking-wider">Form Guidance</div>
+                    <p id="player-form-cue" class="text-xs text-ivory-800 dark:text-ivory-200 font-medium leading-relaxed">
+                        Form instructions...
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex flex-col items-center justify-center space-y-2 sm:space-y-3">
+                <div class="relative w-20 h-20 sm:w-28 sm:h-28 flex items-center justify-center">
+                    <svg class="w-full h-full transform -rotate-90" viewBox="0 0 120 120">
+                        <circle cx="60" cy="60" r="52" stroke="currentColor" stroke-width="8" class="text-ivory-200 dark:text-white/10" fill="none"/>
+                        <circle id="timer-progress-circle" cx="60" cy="60" r="52" stroke="currentColor" stroke-width="8" class="text-peach-500" fill="none" stroke-dasharray="326.72" stroke-dashoffset="0" stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <div class="flex flex-col items-center text-center">
+                    <span id="timer-display-digits" class="text-2xl sm:text-3xl font-black tracking-tight text-ivory-900 dark:text-white">01:00</span>
+                    <span id="timer-phase-label" class="text-[10px] sm:text-xs font-black uppercase tracking-widest text-peach-500 dark:text-peach-400 mt-0.5">WORK</span>
+                </div>
+
+                <div class="flex items-center space-x-6 pt-1">
+                    <button onclick="window.prevExercise()" class="p-3 sm:p-3.5 rounded-2xl bg-ivory-200 dark:bg-white/10 hover:bg-ivory-300 dark:hover:bg-white/20 text-ivory-900 dark:text-white transition min-h-[48px] min-w-[48px] flex items-center justify-center">
+                        <i data-lucide="skip-back" class="w-5 h-5"></i>
+                    </button>
+                    <button id="btn-player-play" onclick="window.toggleTimer()" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-peach-500 hover:bg-peach-600 text-white flex items-center justify-center shadow-lg shadow-peach-500/30 transition">
+                        <i data-lucide="pause" class="w-7 h-7 sm:w-8 sm:h-8 fill-current"></i>
+                    </button>
+                    <button onclick="window.nextExercise()" class="p-3 sm:p-3.5 rounded-2xl bg-ivory-200 dark:bg-white/10 hover:bg-ivory-300 dark:hover:bg-white/20 text-ivory-900 dark:text-white transition min-h-[48px] min-w-[48px] flex items-center justify-center">
+                        <i data-lucide="skip-forward" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Preferences Modal -->
+    <div id="modal-profile" class="fixed inset-0 z-50 bg-ivory-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 hidden">
+        <div class="bg-white dark:bg-darkbg-800 rounded-t-3xl sm:rounded-3xl max-w-lg w-full p-5 sm:p-6 space-y-4 sm:space-y-5 shadow-2xl border border-ivory-200 dark:border-stone-800 max-h-[85vh] sm:max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-ivory-200 dark:border-stone-700 pb-3">
+                <div class="flex items-center space-x-2">
+                    <i data-lucide="sliders" class="w-5 h-5 text-peach-500"></i>
+                    <div>
+                        <h3 class="text-sm sm:text-base font-extrabold text-ivory-900 dark:text-ivory-50">Workout Preferences</h3>
+                        <p class="text-[10px] text-sage-600 dark:text-sage-400 font-bold">Configure session parameters & props</p>
+                    </div>
+                </div>
+                <button onclick="window.closeProfileModal()" class="p-1 rounded-lg text-ivory-800 dark:text-ivory-200 hover:bg-ivory-100 dark:hover:bg-stone-700 min-h-[36px] min-w-[36px] flex items-center justify-center">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Spotify Sync -->
+            <div class="space-y-2 bg-ivory-50 dark:bg-stone-800 p-3.5 rounded-2xl border border-ivory-200 dark:border-stone-700">
+                <label class="text-xs font-extrabold text-ivory-900 dark:text-ivory-100 uppercase tracking-wide flex items-center justify-between">
+                    <span class="flex items-center space-x-1.5">
+                        <i data-lucide="music" class="w-4 h-4 text-emerald-500"></i>
+                        <span>Spotify Background Music</span>
+                    </span>
+                    <span class="text-[10px] text-sage-600 dark:text-sage-400">Optional</span>
+                </label>
+                <div class="flex space-x-2">
+                    <input type="text" id="spotify-url-input" placeholder="Paste Spotify Playlist URL..." class="flex-1 text-xs px-3 py-2 bg-white dark:bg-stone-900 border border-ivory-200 dark:border-stone-700 rounded-xl text-ivory-900 dark:text-ivory-100 focus:outline-none focus:border-peach-500">
+                    <button onclick="window.saveSpotifyUrl()" class="px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-extrabold transition shadow-sm">Sync</button>
+                </div>
+            </div>
+
+            <div class="space-y-2">
+                <label class="text-xs font-extrabold text-ivory-900 dark:text-ivory-100 uppercase tracking-wide">Workout Duration</label>
+                <div class="grid grid-cols-2 gap-2">
+                    <button id="opt-dur-30" onclick="window.setDuration(30)" class="py-2.5 px-3 rounded-xl border text-xs font-bold transition flex items-center justify-center space-x-1.5 bg-peach-50 border-peach-500 text-peach-600 min-h-[44px]">
+                        <i data-lucide="clock" class="w-4 h-4 text-peach-500"></i>
+                        <span>30 Mins (20 Moves)</span>
+                    </button>
+                    <button id="opt-dur-45" onclick="window.setDuration(45)" class="py-2.5 px-3 rounded-xl border text-xs font-bold transition flex items-center justify-center space-x-1.5 border-ivory-200 dark:border-stone-700 text-ivory-800 dark:text-ivory-200 min-h-[44px]">
+                        <i data-lucide="clock" class="w-4 h-4"></i>
+                        <span>45 Mins (25 Moves)</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="space-y-2">
+                <label class="text-xs font-extrabold text-ivory-900 dark:text-ivory-100 uppercase tracking-wide">Skill Level</label>
+                <div class="grid grid-cols-3 gap-2">
+                    <button id="opt-lvl-beginner" onclick="window.setSkillLevel('beginner')" class="py-2.5 px-2 rounded-xl border text-xs font-bold transition border-ivory-200 dark:border-stone-700 text-ivory-800 dark:text-ivory-200 min-h-[40px]">
+                        Level 1
+                    </button>
+                    <button id="opt-lvl-intermediate" onclick="window.setSkillLevel('intermediate')" class="py-2.5 px-2 rounded-xl border text-xs font-bold transition border-peach-500 bg-peach-50 text-peach-600 min-h-[40px]">
+                        Level 2
+                    </button>
+                    <button id="opt-lvl-advanced" onclick="window.setSkillLevel('advanced')" class="py-2.5 px-2 rounded-xl border text-xs font-bold transition border-ivory-200 dark:border-stone-700 text-ivory-800 dark:text-ivory-200 min-h-[40px]">
+                        Level 3
+                    </button>
+                </div>
+            </div>
+
+            <div id="props-section" class="space-y-2.5">
+                <label class="text-xs font-extrabold text-ivory-900 dark:text-ivory-100 uppercase tracking-wide">Available Props</label>
+                <div class="space-y-2 text-xs font-bold text-ivory-800 dark:text-ivory-200">
+                    <label class="flex items-center space-x-2.5 cursor-pointer py-0.5">
+                        <input type="checkbox" id="chk-prop-box" checked onchange="window.toggleEquipment('box', this.checked)" class="rounded border-ivory-300 text-peach-500 focus:ring-peach-500 w-4 h-4">
+                        <span class="flex items-center space-x-1.5"><i data-lucide="package" class="w-4 h-4 text-sage-500"></i><span>Box / Support Riser</span></span>
+                    </label>
+                    <label class="flex items-center space-x-2.5 cursor-pointer py-0.5">
+                        <input type="checkbox" id="chk-prop-jumpboard" checked onchange="window.toggleEquipment('jumpboard', this.checked)" class="rounded border-ivory-300 text-peach-500 focus:ring-peach-500 w-4 h-4">
+                        <span class="flex items-center space-x-1.5"><i data-lucide="activity" class="w-4 h-4 text-peach-500"></i><span>Jumpboard</span></span>
+                    </label>
+                    <label class="flex items-center space-x-2.5 cursor-pointer py-0.5">
+                        <input type="checkbox" id="chk-prop-ball" checked onchange="window.toggleEquipment('ball', this.checked)" class="rounded border-ivory-300 text-peach-500 focus:ring-peach-500 w-4 h-4">
+                        <span class="flex items-center space-x-1.5"><i data-lucide="disc" class="w-4 h-4 text-mint-500"></i><span>Yoga Ball</span></span>
+                    </label>
+                    <label class="flex items-center space-x-2.5 cursor-pointer py-0.5">
+                        <input type="checkbox" id="chk-prop-circle" checked onchange="window.toggleEquipment('circle', this.checked)" class="rounded border-ivory-300 text-peach-500 focus:ring-peach-500 w-4 h-4">
+                        <span class="flex items-center space-x-1.5"><i data-lucide="circle" class="w-4 h-4 text-amber-500"></i><span>Magic Circle</span></span>
+                    </label>
+                    <label class="flex items-center space-x-2.5 cursor-pointer py-0.5">
+                        <input type="checkbox" id="chk-prop-block" checked onchange="window.toggleEquipment('block', this.checked)" class="rounded border-ivory-300 text-peach-500 focus:ring-peach-500 w-4 h-4">
+                        <span class="flex items-center space-x-1.5"><i data-lucide="square" class="w-4 h-4 text-blue-500"></i><span>Yoga Block</span></span>
+                    </label>
+                    <label class="flex items-center space-x-2.5 cursor-pointer py-0.5">
+                        <input type="checkbox" id="chk-prop-band" checked onchange="window.toggleEquipment('band', this.checked)" class="rounded border-ivory-300 text-peach-500 focus:ring-peach-500 w-4 h-4">
+                        <span class="flex items-center space-x-1.5"><i data-lucide="minus" class="w-4 h-4 text-purple-500"></i><span>Resistance Band</span></span>
+                    </label>
+                </div>
+            </div>
+
+            <button onclick="window.saveAndApplyProfile()" class="w-full py-3 rounded-2xl bg-peach-500 text-white font-extrabold text-xs hover:bg-peach-600 transition shadow-md shadow-peach-500/20 min-h-[44px]">
+                Save & Regenerate Routine
+            </button>
+        </div>
+    </div>
+
+    <!-- Admin Passcode Modal -->
+    <div id="modal-admin-auth" class="fixed inset-0 z-50 bg-ivory-900/60 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+        <div class="bg-white dark:bg-darkbg-800 rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl border border-ivory-200 dark:border-stone-800">
+            <div class="flex items-center justify-between border-b border-ivory-200 dark:border-stone-700 pb-3">
+                <div class="flex items-center space-x-2">
+                    <i data-lucide="shield-check" class="w-5 h-5 text-peach-500"></i>
+                    <h3 class="text-sm font-extrabold text-ivory-900 dark:text-ivory-50">Admin Access Required</h3>
+                </div>
+                <button onclick="window.closeAdminAuthModal()" class="p-1 rounded-lg text-ivory-800 dark:text-ivory-200 hover:bg-ivory-100 dark:hover:bg-stone-700">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <p class="text-xs text-ivory-800 dark:text-ivory-300 font-medium">Enter the studio passcode to unlock adding, editing, and deleting exercises. <span class="text-[10px] text-sage-600 font-bold">(Default: 1234)</span></p>
+            <div class="space-y-2">
+                <input type="password" id="admin-passcode-input" onkeydown="if(event.key==='Enter') window.verifyAdminPasscode()" placeholder="Enter passcode..." class="w-full px-3.5 py-2.5 text-xs font-bold bg-ivory-50 dark:bg-stone-900 border border-ivory-200 dark:border-stone-700 rounded-xl text-ivory-900 dark:text-white focus:outline-none focus:border-peach-500">
+                <p id="admin-auth-error" class="text-[11px] font-bold text-red-500 hidden">Incorrect passcode. Please try again.</p>
+            </div>
+            <button onclick="window.verifyAdminPasscode()" class="w-full py-2.5 rounded-xl bg-peach-500 hover:bg-peach-600 text-white font-extrabold text-xs transition shadow-sm">
+                Unlock Admin Mode
+            </button>
+        </div>
+    </div>
+
+    <!-- Add / Edit Exercise Modal -->
+    <div id="modal-exercise-form" class="fixed inset-0 z-50 bg-ivory-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 hidden">
+        <div class="bg-white dark:bg-darkbg-800 rounded-t-3xl sm:rounded-3xl max-w-lg w-full p-5 sm:p-6 space-y-4 shadow-2xl border border-ivory-200 dark:border-stone-800 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-ivory-200 dark:border-stone-700 pb-3">
+                <h3 id="ex-form-title" class="text-sm font-extrabold text-ivory-900 dark:text-ivory-50">Add New Exercise</h3>
+                <button onclick="window.closeExerciseFormModal()" class="p-1 rounded-lg text-ivory-800 dark:text-ivory-200 hover:bg-ivory-100 dark:hover:bg-stone-700">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <input type="hidden" id="ex-form-id" value="">
+
+            <div class="grid grid-cols-2 gap-3">
+                <div class="space-y-1">
+                    <label class="text-[11px] font-extrabold uppercase text-ivory-800 dark:text-ivory-300">Apparatus</label>
+                    <select id="ex-form-apparatus" class="w-full px-3 py-2 text-xs font-bold bg-ivory-50 dark:bg-stone-900 border border-ivory-200 dark:border-stone-700 rounded-xl text-ivory-900 dark:text-white">
+                        <option value="reformer">Reformer</option>
+                        <option value="mat">Mat</option>
+                    </select>
+                </div>
+                <div class="space-y-1">
+                    <label class="text-[11px] font-extrabold uppercase text-ivory-800 dark:text-ivory-300">Skill Level</label>
+                    <select id="ex-form-level" class="w-full px-3 py-2 text-xs font-bold bg-ivory-50 dark:bg-stone-900 border border-ivory-200 dark:border-stone-700 rounded-xl text-ivory-900 dark:text-white">
+                        <option value="beginner">Level 1 (Beginner)</option>
+                        <option value="intermediate">Level 2 (Intermediate)</option>
+                        <option value="advanced">Level 3 (Advanced)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+                <div class="space-y-1">
+                    <label class="text-[11px] font-extrabold uppercase text-ivory-800 dark:text-ivory-300">Category</label>
+                    <input type="text" id="ex-form-category" placeholder="e.g. Footwork, Abs/Core" class="w-full px-3 py-2 text-xs font-bold bg-ivory-50 dark:bg-stone-900 border border-ivory-200 dark:border-stone-700 rounded-xl text-ivory-900 dark:text-white">
+                </div>
+                <div class="space-y-1">
+                    <label class="text-[11px] font-extrabold uppercase text-ivory-800 dark:text-ivory-300">Spring Tension</label>
+                    <input type="text" id="ex-form-spring" placeholder="e.g. 2 Red, 1 Blue" class="w-full px-3 py-2 text-xs font-bold bg-ivory-50 dark:bg-stone-900 border border-ivory-200 dark:border-stone-700 rounded-xl text-ivory-900 dark:text-white">
+                </div>
+            </div>
+
+            <div class="space-y-1">
+                <label class="text-[11px] font-extrabold uppercase text-ivory-800 dark:text-ivory-300">Exercise Name</label>
+                <input type="text" id="ex-form-name" placeholder="Enter movement name..." class="w-full px-3 py-2 text-xs font-bold bg-ivory-50 dark:bg-stone-900 border border-ivory-200 dark:border-stone-700 rounded-xl text-ivory-900 dark:text-white">
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 items-center">
+                <div class="space-y-1">
+                    <label class="text-[11px] font-extrabold uppercase text-ivory-800 dark:text-ivory-300">Prop</label>
+                    <select id="ex-form-prop" class="w-full px-3 py-2 text-xs font-bold bg-ivory-50 dark:bg-stone-900 border border-ivory-200 dark:border-stone-700 rounded-xl text-ivory-900 dark:text-white">
+                        <option value="None">None</option>
+                        <option value="Box">Box</option>
+                        <option value="Jumpboard">Jumpboard</option>
+                        <option value="Yoga Ball">Yoga Ball</option>
+                        <option value="Magic Circle">Magic Circle</option>
+                        <option value="Yoga Block">Yoga Block</option>
+                        <option value="Resistance Band">Resistance Band</option>
+                    </select>
+                </div>
+                <div class="pt-4">
+                    <label class="flex items-center space-x-2 cursor-pointer text-xs font-extrabold text-ivory-900 dark:text-ivory-100">
+                        <input type="checkbox" id="ex-form-unilateral" class="rounded border-ivory-300 text-peach-500 focus:ring-peach-500 w-4 h-4">
+                        <span>Unilateral (Single-Sided)</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="space-y-1">
+                <label class="text-[11px] font-extrabold uppercase text-ivory-800 dark:text-ivory-300">Form & Technique Cue</label>
+                <textarea id="ex-form-cue" rows="3" placeholder="Enter primary alignment and execution instructions..." class="w-full px-3 py-2 text-xs font-medium bg-ivory-50 dark:bg-stone-900 border border-ivory-200 dark:border-stone-700 rounded-xl text-ivory-900 dark:text-white"></textarea>
+            </div>
+
+            <button onclick="window.saveExerciseForm()" class="w-full py-3 rounded-2xl bg-peach-500 hover:bg-peach-600 text-white font-extrabold text-xs transition shadow-md">
+                Save Exercise to Library
+            </button>
+        </div>
+    </div>
+
+    <!-- Application Logic Script -->
+    <script>
+        window.EXERCISES_DATABASE = [];
+        window.equipmentAvailable = { box: true, jumpboard: true, ball: true, circle: true, block: true, band: true };
+        window.isAdminMode = false;
+        window.ADMIN_PASSCODE = "1234";
+        window.primaryEquipment = "reformer";
+        window.currentDuration = 30;
+        window.userSkillLevel = "intermediate";
+        window.audioMode = "all";
+        window.currentDateStr = new Date().toISOString().split('T')[0];
+        window.currentWorkoutBlocks = [];
+        window.customBuilderQueue = [];
+        window.playerActiveList = [];
+        window.playerIndex = 0;
+        window.timerSeconds = 60;
+        window.timerMaxSeconds = 60;
+        window.timerInterval = null;
+        window.isTimerRunning = false;
+        window.playerPhase = "WORK_FULL";
+
+        window.DAILY_MOTIVATIONAL_QUOTES = [
+            { quote: "Contrology develops the body uniformly, corrects wrong postures, restores physical vitality, and elevates the spirit.", author: "Joseph Pilates" },
+            { quote: "In 10 sessions you will feel the difference, in 20 you will see the difference, and in 30 you will have a whole new body.", author: "Joseph Pilates" }
+        ];
+
+        window.parseCSVLine = function(line) {
+            const result = [];
+            let cur = '';
+            let inQuotes = false;
+            for (let i = 0; i < line.length; i++) {
+                const ch = line[i];
+                if (ch === '"') {
+                    if (inQuotes && line[i + 1] === '"') {
+                        cur += '"';
+                        i++;
+                    } else {
+                        inQuotes = !inQuotes;
+                    }
+                } else if (ch === ',' && !inQuotes) {
+                    result.push(cur);
+                    cur = '';
+                } else {
+                    cur += ch;
+                }
+            }
+            result.push(cur);
+            return result;
+        };
+
+        // Full 400+ Exercise Database (Compressed Array Format: [Apparatus, Level, Category, Name, Spring, Prop, Unilateral(1/0), Cue])
+        window.FULL_COMPRESSED_REPERTOIRE = [
+            ["R",1,"Footwork","Toes High V on Footbar","2 Red, 1 Blue","None",0,"Press carriage smoothly through balls of feet with neutral spine."],
+            ["R",1,"Footwork","Heels Parallel on Footbar","2 Red, 1 Blue","None",0,"Drive power through heels, keeping pelvis stable on carriage."],
+            ["R",1,"Footwork","High Arches Tendon Press","2 Red","None",0,"Wrap arches over bar, press out maintaining deep abdominal scoop."],
+            ["R",1,"Footwork","Running in Place","2 Red, 1 Blue","None",1,"Lower one heel under bar while flexing opposite knee in steady rhythm."],
+            ["R",1,"Footwork","Wide Second Position Heels","2 Red, 1 Blue","None",0,"Turn toes out at edges of bar, engage inner thighs on return."],
+            ["R",1,"Footwork","Wide Second Position Toes","2 Red, 1 Blue","None",0,"High relevé stance wide on footbar, press out with level pelvis."],
+            ["R",1,"Footwork","Single Leg Heel Drive","2 Red","None",1,"One leg extended 45°, drive through supporting heel with square hips."],
+            ["R",1,"Footwork","Single Leg Toe Relevé","1 Red, 1 Blue","None",1,"Single leg ball of foot press, articulate ankle joint smoothly."],
+            ["R",1,"Footwork","Tendon Stretch Heels Lower","2 Red","None",0,"Lower both heels below bar at full carriage extension, lift high."],
+            ["R",1,"Footwork","Footwork Mid-Range Pulses","2 Red","None",0,"Maintain 90° knee bend, pulse carriage 2 inches in mid-range."],
+            ["R",2,"Footwork","Plié Press with Ball Squeeze","2 Red","Yoga Ball",0,"Squeeze soft ball between knees while pressing carriage out."],
+            ["R",2,"Footwork","Single Leg Press on Block","1 Red, 1 Blue","Yoga Block",1,"Place non-working foot on block, press bar with active heel."],
+            ["R",2,"Footwork","Magic Circle Thigh Press","2 Red","Magic Circle",0,"Maintain constant ring compression between thighs during footwork."],
+            ["R",2,"Footwork","Resistance Band Ankle Relevé","1 Red, 1 Blue","Resistance Band",0,"Band looped around arches, articulate ankle extension against tension."],
+            ["R",2,"Footwork","Single Leg Extension with Ball","1 Red, 1 Blue","Yoga Ball",1,"Balance ball on non-working shin while driving single leg press."],
+            ["R",2,"Footwork","Jumpboard Rebound Footwork","2 Red","Jumpboard",0,"Soft toe-ball-heel landing on jumpboard with continuous rhythmic press."],
+            ["R",2,"Footwork","Wide Second Circle Chest Press","2 Red","Magic Circle",0,"Press circle between hands at chest while driving wide second plié."],
+            ["R",2,"Footwork","Single Leg Calf Rise with Band","1 Red, 1 Blue","Resistance Band",1,"Band under ball of foot, articulate full ankle flexion/extension."],
+            ["R",2,"Footwork","Tabletop Press with Block","2 Red","Yoga Block",0,"Block held between ankles, press carriage out without arching low back."],
+            ["R",2,"Footwork","Single Leg Jumpboard Rebounds","1 Red, 1 Blue","Jumpboard",1,"Alternate single leg footwork rebounds on jumpboard surface."],
+            ["R",3,"Footwork","Relevé Pulse on Jumpboard","1 Red, 1 Blue","Jumpboard",1,"Rapid single-leg jumpboard rebounds maintaining elevated heel stance."],
+            ["R",3,"Footwork","Magic Circle Overhead Press","2 Red","Magic Circle",0,"Hold magic circle tension overhead while driving rapid footwork tempo."],
+            ["R",3,"Footwork","Unilateral Press with Band Pull","1 Red, 1 Blue","Resistance Band",1,"Drive single heel press while pulling band across chest."],
+            ["R",3,"Footwork","Single Leg Box Relevé","2 Red","Box",1,"Elevate non-working leg onto box in tabletop while driving single relevé."],
+            ["R",3,"Footwork","Jumpboard Scissors Sprint","1 Red, 1 Blue","Jumpboard",1,"Switch legs mid-air on jumpboard in rapid cardio cadence."],
+            ["R",3,"Footwork","Block Squeeze Single Leg Relevé","1 Red, 1 Blue","Yoga Block",1,"Squeeze block behind non-working knee while executing single leg press."],
+            ["R",3,"Footwork","Wide Jumpboard Straddle Rebound","2 Red","Jumpboard",0,"Explosive wide jumps off board returning to narrow parallel stance."],
+            ["R",3,"Footwork","Band Resisted Tabletop Press","2 Red","Resistance Band",1,"Anchor band around active foot, push against bar with double resistance."],
+            ["R",3,"Footwork","Ball Between Ankle Single Drive","1 Red, 1 Blue","Yoga Ball",1,"Pinch ball between working ankle and bar, control return eccentrically."],
+            ["R",3,"Footwork","Jumpboard Single Leg Tuck Rebound","1 Red, 1 Blue","Jumpboard",1,"Explode off jumpboard on single leg, tucking non-working knee to chest."],
+            ["R",1,"Bridging","Pelvic Curl & Articulating Bridge","2 Red","None",0,"Imprint lower back, peel spine up bone-by-bone, squeeze glutes at peak."],
+            ["R",1,"Bridging","Flat Back Bridge Press","2 Red","None",0,"Hips lifted to high bridge, press carriage away using hamstrings/glutes."],
+            ["R",1,"Bridging","High Relevé Bridge","2 Red","None",0,"Lift heels high off bar, hold peak bridge alignment while gliding carriage."],
+            ["R",1,"Bridging","Single Leg Bridge March","1 Red, 1 Blue","None",1,"Hold high bridge, alternate marching legs without dropping pelvic height."],
+            ["R",1,"Bridging","Wide Stance Glute Bridge","2 Red","None",0,"Turn feet out to corners of footbar, squeeze outer glutes at top of lift."],
+            ["R",1,"Bridging","Single Leg High Bridge","1 Red, 1 Blue","None",1,"Lift one leg to 90° tabletop, press carriage maintaining square, level hips."],
+            ["R",1,"Bridging","Bridge Carriage Pulse","2 Red","None",0,"Hold peak bridge height, pulse carriage 2 inches in/out with hamstrings."],
+            ["R",1,"Bridging","Articulating Spine Roll Bridge","2 Red","None",0,"Roll up through spine, melt middle and lower back down to carriage."],
+            ["R",1,"Bridging","Single Leg Hamstring Bridge Pull","1 Red","None",1,"Single leg on bar, pull carriage all the way in using active hamstring."],
+            ["R",1,"Bridging","Bridge Lower & Lift","2 Red","None",0,"Keep carriage glued to stopper, lower and lift hips in isolation."],
+            ["R",2,"Bridging","Bridge with Pilates Ball Under Sacrum","1 Red, 1 Blue","Yoga Ball",0,"Rest sacrum on soft ball, press carriage out while isolating pelvic stability."],
+            ["R",2,"Bridging","Bridge with Magic Circle Squeeze","2 Red","Magic Circle",0,"Place circle between thighs, maintain inner thigh compression while bridging."],
+            ["R",2,"Bridging","Single Leg Bridge with Block Press","1 Red, 1 Blue","Yoga Block",1,"Squeeze yoga block between knees during single leg bridge press."],
+            ["R",2,"Bridging","Resistance Band Glute Bridge Press","2 Red","Resistance Band",0,"Band wrapped around outer thighs, press legs wide into band tension."],
+            ["R",2,"Bridging","Box Elevated Glute Bridge","2 Red","Box",0,"Heels on box, lift hips into bridge and articulate spine down."],
+            ["R",2,"Bridging","Jumpboard Heel Bridge Press","2 Red","Jumpboard",0,"Heels flat on jumpboard surface, drive hips high into extension."],
+            ["R",2,"Bridging","Single Leg Bridge with Ball Squeeze","1 Red, 1 Blue","Yoga Ball",1,"Squeeze ball behind non-working knee while lifting hips into single bridge."],
+            ["R",2,"Bridging","Magic Circle Outer Thigh Bridge","2 Red","Magic Circle",0,"Circle around outer thighs, push knees outward into ring tension."],
+            ["R",2,"Bridging","Band Resisted Hamstring Bridge","1 Red, 1 Blue","Resistance Band",0,"Loop band around waist anchored to frame, drive hips against band pull."],
+            ["R",2,"Bridging","Single Leg Box Hamstring Curl","1 Red","Box",1,"Single heel on box, pull carriage to stopper using isolated hamstring."],
+            ["R",3,"Bridging","Single Leg Bridge on Jumpboard","1 Red, 1 Blue","Jumpboard",1,"Single heel on jumpboard, drive hips high while pressing carriage back."],
+            ["R",3,"Bridging","Overhead Band Pull Single Bridge","1 Red","Resistance Band",1,"Pull band to hips while holding single leg bridge on bar."],
+            ["R",3,"Bridging","Ball Balance Single Leg Bridge Relevé","1 Red, 1 Blue","Yoga Ball",1,"Foot on soft ball on bar, drive single leg bridge into high relevé."],
+            ["R",3,"Bridging","Magic Circle Single Leg Bridge Pulse","1 Red, 1 Blue","Magic Circle",1,"Hold circle between hands overhead while pulsing single leg bridge."],
+            ["R",3,"Bridging","Box Elevated Single Leg Bridge Drive","1 Red, 1 Blue","Box",1,"Foot elevated on box, drive hips to maximum extension on single leg."],
+            ["R",3,"Bridging","Jumpboard Rebound Bridge Sprint","2 Red","Jumpboard",0,"Perform rapid jumpboard rebounds from high glute bridge pose."],
+            ["R",3,"Bridging","Block Squeeze Single Hamstring Curl","1 Red","Yoga Block",1,"Block pinched behind working knee, pull carriage in with single hamstring."],
+            ["R",3,"Bridging","Resistance Band Overhead Bridge Pulse","2 Red","Resistance Band",0,"Pull band taut overhead while pulsing hips at top of bridge range."],
+            ["R",3,"Bridging","Single Leg Ball Marching Bridge","1 Red, 1 Blue","Yoga Ball",1,"Balance back on soft ball, alternate marching single leg bridges."],
+            ["R",3,"Bridging","Box Single Leg Hamstring Rebound","1 Red","Box",1,"Single foot on box, drive explosive hamstring rebounds off box."],
+            ["R",1,"Abs/Core","Mid-Back Series: The Hundred","1 Red, 1 Blue","None",0,"Arms in straps, curl head/shoulders up, pump arms with 5-count breath."],
+            ["R",1,"Abs/Core","Single Leg Abdominal Curl","1 Red","None",1,"One leg in tabletop, curl chest up toward knee while pulling strap down."],
+            ["R",1,"Abs/Core","Coordination Series","1 Red, 1 Blue","None",0,"Press arms down, extend legs, open/close legs, bend knees, return arms."],
+            ["R",1,"Abs/Core","Stomach Massage: Hands Back","2 Red, 1 Blue","None",0,"Sit on front third of carriage, rounded spine, press carriage out/in."],
+            ["R",1,"Abs/Core","Double Leg Abdominal Curl","1 Red, 1 Blue","None",0,"Both legs in tabletop, curl head and shoulders up against straps."],
+            ["R",1,"Abs/Core","Criss-Cross Oblique Curl","1 Red","None",1,"Rotate shoulder toward opposite knee while pulling strap down."],
+            ["R",1,"Abs/Core","Supine Lower & Lift","1 Red, 1 Blue","None",0,"Head rested on carriage, lower straight legs to 45° and lift with abs."],
+            ["R",1,"Abs/Core","Abdominal Curl with Arm Press","1 Red","None",0,"Curl chest up, press straps past hips, pause 2 seconds at peak."],
+            ["R",1,"Abs/Core","Reverse Abdominal Curl","1 Red","None",0,"Pull knees to chest sliding carriage forward using lower abs."],
+            ["R",1,"Abs/Core","Stomach Massage: Round Back","2 Red","None",0,"Maintain deep C-curve spine while driving carriage with legs."],
+            ["R",2,"Abs/Core","Hundred with Pilates Ball Under Back","1 Red, 1 Blue","Yoga Ball",0,"Place soft ball under thoracic spine, curl up and pump arms in straps."],
+            ["R",2,"Abs/Core","Abdominal Curl with Magic Circle","1 Red","Magic Circle",0,"Squeeze circle between ankles while pulling straps past hips."],
+            ["R",2,"Abs/Core","Oblique Curl with Resistance Band","1 Red","Resistance Band",1,"Band around feet, rotate torso toward active knee in abdominal curl."],
+            ["R",2,"Abs/Core","Block Squeeze Abdominal Crunch","1 Red, 1 Blue","Yoga Block",0,"Squeeze yoga block between knees, curl chest up against strap resistance."],
+            ["R",2,"Abs/Core","Box Abdominal Curl in Straps","1 Red","Box",0,"Lie supine on box, curl head/shoulders up pulling straps down."],
+            ["R",2,"Abs/Core","Jumpboard Abdominal Crunch","1 Red, 1 Blue","Jumpboard",0,"Rebound off jumpboard while holding steady chest curl up."],
+            ["R",2,"Abs/Core","Single Leg Curl with Ball Squeeze","1 Red","Yoga Ball",1,"Squeeze ball behind active knee, curl torso up toward thigh."],
+            ["R",2,"Abs/Core","Magic Circle Overhead Abdominal Press","1 Red, 1 Blue","Magic Circle",0,"Hold circle between hands, press overhead while curling chest up."],
+            ["R",2,"Abs/Core","Band Resisted Leg Lower & Lift","1 Red","Resistance Band",0,"Loop band around feet, lower legs to 45° against spring pull."],
+            ["R",2,"Abs/Core","Box Oblique Crunch in Straps","1 Red","Box",1,"Supine on box, rotate torso to side while pulling single strap."],
+            ["R",3,"Abs/Core","Teaser on Reformer Carriage","1 Red","None",0,"Balance on sit-bones, lift legs to V-shape, sweep arms to toes against straps."],
+            ["R",3,"Abs/Core","Teaser with Magic Circle Squeeze","1 Red","Magic Circle",0,"Hold Teaser balance while compressing magic circle between ankles."],
+            ["R",3,"Abs/Core","Single Leg Teaser in Straps","1 Red","None",1,"Extend single leg to 45°, roll up into V-sit against single strap."],
+            ["R",3,"Abs/Core","Ball Balance Teaser Twist","1 Red","Yoga Ball",1,"Rest lower back on soft ball, execute Teaser rotation side to side."],
+            ["R",3,"Abs/Core","Resistance Band Teaser Press","1 Red","Resistance Band",0,"Loop band around feet, roll up into full Teaser pulling band to chest."],
+            ["R",3,"Abs/Core","Box Teaser in Straps","1 Red","Box",0,"Sit on box, sweep arms to toes, lift legs into high Teaser posture."],
+            ["R",3,"Abs/Core","Jumpboard Teaser Rebound","1 Red","Jumpboard",0,"Hold Teaser posture on carriage while performing jumpboard rebounds."],
+            ["R",3,"Abs/Core","Block Between Ankle Teaser Circle","1 Red","Yoga Block",0,"Pinch block between ankles, sweep legs in circles from Teaser pose."],
+            ["R",3,"Abs/Core","Magic Circle Single Leg Teaser Twist","1 Red","Magic Circle",1,"Balance in single leg Teaser, rotate magic circle across active knee."],
+            ["R",3,"Abs/Core","Box Overhead Teaser Pull","1 Red","Box",0,"From box roll-down, explode up into Teaser reaching straps overhead."],
+            ["R",1,"Arms & Upper Body","Seated Chest Expansion","1 Red","None",0,"Sit tall facing straps, press arms straight back past hips, open chest."],
+            ["R",1,"Arms & Upper Body","Kneeling Hug a Tree","1 Blue","None",0,"Kneel facing away, circle arms forward as if hugging a wide barrel."],
+            ["R",1,"Arms & Upper Body","Kneeling Bicep Curls","1 Red","None",0,"Kneel facing straps, curl handles to shoulders with tall upright spine."],
+            ["R",1,"Arms & Upper Body","Kneeling Salute","1 Red","None",0,"Hands at forehead, press straps forward and up at 45° angle."],
+            ["R",1,"Arms & Upper Body","Single Arm Row in Kneeling","1 Red","None",1,"One-hand strap pull, rotate ribcage slightly, keeping hips square."],
+            ["R",1,"Arms & Upper Body","Serve the Platter","1 Blue","None",0,"Extend palms forward from waist level, keeping shoulders packed down."],
+            ["R",1,"Arms & Upper Body","Seated Overhead Tricep Extension","1 Red","None",0,"Sit tall, elbows bent by ears, press straps straight up to ceiling."],
+            ["R",1,"Arms & Upper Body","Kneeling Arm Reaches","1 Red","None",0,"Tall kneeling, draw straps forward, keep glutes and core fired."],
+            ["R",1,"Arms & Upper Body","Seated High Row","1 Red, 1 Blue","None",0,"Sit facing straps, pull elbows high and wide, squeezing rhomboids."],
+            ["R",1,"Arms & Upper Body","Kneeling Chest Flyes","1 Blue","None",0,"Open arms wide in T-shape, hug handles together at center."],
+            ["R",2,"Arms & Upper Body","Pulling Straps 1 on Long Box","1 Blue","Box",0,"Prone on box, pull straps past hips, articulate thoracic extension."],
+            ["R",2,"Arms & Upper Body","T-Pull on Long Box","1 Blue","Box",0,"Arms wide in T-shape, draw straps to sides of box, firing mid-traps."],
+            ["R",2,"Arms & Upper Body","Bicep Curls with Pilates Ball","1 Red","Yoga Ball",0,"Squeeze ball between thighs in kneeling pose while curling straps."],
+            ["R",2,"Arms & Upper Body","Tricep Kickbacks on Box","1 Blue","Box",0,"Prone on box, extend elbows straight back, pinning upper arms to ribs."],
+            ["R",2,"Arms & Upper Body","Hug a Tree with Magic Circle","1 Blue","Magic Circle",0,"Hold circle between palms, press inward while performing Hug a Tree."],
+            ["R",2,"Arms & Upper Body","Resistance Band Arm Circles","1 Red","Resistance Band",0,"Loop band around wrists, draw circles against spring and band pull."],
+            ["R",2,"Arms & Upper Body","Single Arm Row on Box","1 Blue","Box",1,"Prone on box, pull single strap to chest without twisting shoulders."],
+            ["R",2,"Arms & Upper Body","Serve Platter with Block Squeeze","1 Blue","Yoga Block",0,"Squeeze yoga block between elbows while serving platter forward."],
+            ["R",2,"Arms & Upper Body","Kneeling Salute with Resistance Band","1 Red","Resistance Band",0,"Band wrapped around back, press straps forward against double tension."],
+            ["R",2,"Arms & Upper Body","Box Chest Expansion with Ball","1 Blue","Yoga Ball",0,"Sit on box, ball behind lower back, press straps straight back past hips."],
+            ["R",3,"Arms & Upper Body","Advanced Breaststroke on Long Box","1 Blue","Box",0,"Sweep arms wide, lift thoracic spine high, pull straps past hips in arc."],
+            ["R",3,"Arms & Upper Body","Single Arm Tricep Press on Box","1 Blue","Box",1,"Prone on box, drive single tricep press while holding high plank torso."],
+            ["R",3,"Arms & Upper Body","Magic Circle Salute in Kneeling","1 Red","Magic Circle",0,"Squeeze circle between hands while driving 45° overhead salute."],
+            ["R",3,"Arms & Upper Body","Resistance Band Bicep Pull on Box","1 Red","Resistance Band",0,"Sit tall on box, execute heavy bicep curls against band and spring."],
+            ["R",3,"Arms & Upper Body","Single Arm High Row with Ball Balance","1 Red","Yoga Ball",1,"Kneel on soft ball on carriage, pull single high row with balance."],
+            ["R",3,"Arms & Upper Body","Box Reversal Arm Flyes","1 Blue","Box",0,"Sit facing back on box, open arms into wide rear delt flyes against straps."],
+            ["R",3,"Arms & Upper Body","Jumpboard Arm Sprint Press","1 Red","Jumpboard",0,"Perform rapid arm press pushes against jumpboard surface in plank pose."],
+            ["R",3,"Arms & Upper Body","Block Between Elbow Tricep Extension","1 Red","Yoga Block",0,"Pinch block between elbows, press straps overhead without flaring arms."],
+            ["R",3,"Arms & Upper Body","Resistance Band Chest Flye on Box","1 Blue","Resistance Band",0,"Prone on box, draw arms wide into heavy chest flyes against band."],
+            ["R",3,"Arms & Upper Body","Overhead Tricep Press with Ball Squeeze","1 Red","Yoga Ball",0,"Squeeze ball overhead between wrists, drive tricep extension."],
+            ["R",3,"Legs & Glutes","Ball Balance Single Leg Scooter","1 Red","Yoga Ball",1,"Front foot balanced on soft ball, slide carriage back with rear leg."],
+            ["R",2,"Legs & Glutes","Band Resisted Scooter Press","1 Red","Resistance Band",1,"Band around working thigh, press carriage back in scooter posture."],
+            ["R",3,"Legs & Glutes","Block Squeeze Glute Kickback","1 Red","Yoga Block",1,"Squeeze yoga block behind working knee, drive heel to ceiling against strap."],
+            ["R",2,"Legs & Glutes","Box Elevated Single Leg Lunge","1 Red","Box",1,"Front foot elevated on box, slide carriage back with rear leg in lunge."],
+            ["R",3,"Legs & Glutes","Box High Lunge Rebound","1 Red","Box",1,"Front foot on box, drive explosive single leg lunge leaps."],
+            ["R",1,"Feet in Straps","Frog Press","2 Red","None",0,"Heels together, toes V-shape, press legs to 45° line from hip sockets."],
+            ["R",1,"Feet in Straps","Inner Thigh Pulls","2 Red","None",0,"Draw legs together from wide V-split, focusing on adductor control."],
+            ["R",1,"Feet in Straps","Leg Circles","2 Red","None",0,"Sweep legs out and around in controlled circles without pelvis tilting."],
+            ["R",1,"Feet in Straps","Scissors","2 Red","None",0,"Open legs laterally into wide V, pull inner thighs together firmly."],
+            ["R",1,"Feet in Straps","Walking in Air","2 Red","None",0,"Alternate scissor strides against strap tension with neutral spine."],
+            ["R",1,"Feet in Straps","Small Circles on Ceiling","2 Red","None",0,"Sweep legs up and draw small circles on the ceiling, keep lower back firm on carriage."],
+            ["R",1,"Feet in Straps","Stag (Alternate legs)","2 Red","None",0,"Bend one leg into a frog position, while the other extends straight out to one side. Push the straps down until inner thighs together firmly."],
+            ["R",1,"Feet in Straps","Lower & Lift Feet Together","2 Red","None",0,"Brace abs, and press legs together."],
+            ["R",1,"Feet in Straps","Parallel Bend and Extend","2 Red","None",0,"Legs together bend and extend legs from tabletop."],
+            ["R",1,"Feet in Straps","Beats","2 Red","None",1,"Opening legs slightly and quickly clicking or beating together, targeting your inner thighs."],
+            ["R",2,"Feet in Straps","Single Leg Glute Kickback in Straps","1 Red","None",1,"Quadruped on carriage, strap on foot, drive heel straight back to ceiling."],
+            ["R",2,"Feet in Straps","Box Glute Bridge Kickback in Straps","1 Red","Box",1,"Rest shoulders on box, execute single leg strap kickbacks."],
+            ["R",2,"Feet in Straps","Frog Press with Pilates Ball Squeeze","2 Red","Yoga Ball",0,"Squeeze soft ball between ankles during feet-in-straps frog press."],
+            ["R",2,"Feet in Straps","Magic Circle Inner Thigh Frog Press","2 Red","Magic Circle",0,"Place magic circle between thighs, maintain inner thigh compression while bridging."],
+            ["R",2,"Feet in Straps","Wide Squats Feet Turned out","2 Red","None",1,"Feet in wide squat position, feet turned out and press in and out."],
+            ["R",2,"Feet in Straps","Wide Squats Feet Turned in","2 Red","None",1,"Feet in wide squat position, feet turned in and press in and out."],
+            ["R",2,"Feet in Straps","Lower & Lift Feet Turned out","2 Red","None",1,"Legs in parallel, feet turned out and lower legs down and up."],
+            ["R",2,"Feet in Straps","Lower & Lift Feet Turned in","2 Red","None",1,"Legs in parallel, feet turned in and lower legs down and up."],
+            ["R",2,"Feet in Straps","Semi Circles","2 Red","None",1,"Legs at 45°, scoop them out to a half circle then back in with legs together."],
+            ["R",3,"Feet in Straps","Box Single Leg Arabesque Press","1 Red","Box",1,"Stand on box, extend trailing leg parallel to ceiling sliding carriage."],
+            ["R",3,"Feet in Straps","Magic Circle Single Leg Adductor Pull","2 Red","Magic Circle",1,"Squeeze ring between ankles while executing single leg strap pull."],
+            ["R",3,"Feet in Straps","Magic Circle Single Leg Frog Press","2 Red","Magic Circle",1,"Compress circle between active ankle and non-working knee in strap."],
+            ["R",3,"Feet in Straps","Single Leg in Strap Bicycle","1 Red","None",0,"Single leg in strap, this leg will lower and lift while the other leg is in tabletop and cycling."],
+            ["R",3,"Feet in Straps","Single Leg Lowers","1 Red","None",0,"Single leg in strap, both legs lower and lifting."],
+            ["R",3,"Feet in Straps","Single Leg Circles","1 Red","None",0,"Single leg in strap, both legs drawing circles."],
+            ["R",3,"Feet in Straps","Lower & Lift Feet Turned out with ball","2 Red","Yoga Ball",1,"Place ball between ankles and lower and lift with feet turned out."],
+            ["R",3,"Feet in Straps","Lower & Lift Feet Turned in with ball","2 Red","Yoga Ball",1,"Place ball between ankles and lower and lift with feet turned in."],
+            ["R",3,"Feet in Straps","Short Spine","2 Red","None",1,"Lift legs over hips, peel spine off carriage pushing legs in air, then bend knees and roll down."],
+            ["R",3,"Legs & Glutes","Jumpboard Scissors Glute Rebound","1 Red, 1 Blue","Jumpboard",1,"Switch legs mid-air on jumpboard landing in deep single leg lunge."],
+            ["R",2,"Legs & Glutes","Jumpboard Single Leg Glute Press","1 Red, 1 Blue","Jumpboard",1,"Rebound off jumpboard with single leg, focusing on deep glute drive."],
+            ["R",1,"Legs & Glutes","Kneeling Glute Press to Stopper","1 Red, 1 Blue","None",1,"Press rear foot against footbar, drive carriage back using glute max."],
+            ["R",1,"Legs & Glutes","Kneeling Quad / Glute Press","1 Red, 1 Blue","None",1,"One knee against shoulder block, press foot against bar to push back."],
+            ["R",2,"Legs & Glutes","Magic Circle Outer Thigh Scissors","2 Red","Magic Circle",0,"Circle around outer ankles, press legs wide apart against ring tension."],
+            ["R",3,"Legs & Glutes","Resistance Band Curtsy Lunge","1 Blue","Resistance Band",1,"Cross working leg behind, sink into glute against band pull."],
+            ["R",2,"Legs & Glutes","Resistance Band Leg Circles","2 Red","Resistance Band",0,"Loop band around outer thighs, sweep legs in wide resisted circles."],
+            ["R",3,"Legs & Glutes","Resistance Band Single Leg Lunge Pulse","1 Red","Resistance Band",1,"Band looped around front knee, pulse bottom of lunge stance 10 beats."],
+            ["R",1,"Legs & Glutes","Scooter Series","1 Red","None",1,"Hands on bar, press carriage back with rear leg in low lunge stance."],
+            ["R",2,"Legs & Glutes","Scooter Series with Yoga Block","1 Red","Yoga Block",1,"Place yoga block under front standing foot, press rear leg back on carriage."],
+            ["R",3,"Legs & Glutes","Single Leg Jumpboard Glute Sprint","1 Red, 1 Blue","Jumpboard",1,"Rapid single-leg jumps off board, driving working glute to fatigue."],
+            ["R",2,"Legs & Glutes","Single Leg Kickback with Ball","1 Red","Yoga Ball",1,"Pinch ball behind working knee, drive heel to ceiling in quadruped."],
+            ["R",1,"Legs & Glutes","Single Leg Lunge Press","1 Red","None",1,"Standing on carriage platform, drive front heel down to slide carriage."],
+            ["R",1,"Side Lying Series","Side-Lying Leg Press on Footbar","1 Red, 1 Blue","None",1,"Lie on side along shoulder rests, press top foot against footbar."],
+            ["R",1,"Side Lying Series","Side Clamshell with Strap","1 Blue","None",1,"Top foot in strap, rotate top knee open while keeping heels glued."],
+            ["R",1,"Side Lying Series","Side-Lying Leg Circles in Strap","1 Blue","None",1,"Top leg extended in strap, draw smooth dinner-plate sized circles."],
+            ["R",1,"Side Lying Series","Side-Lying Forward & Back Kicks","1 Blue","None",1,"Sweep top leg forward and back without swaying lower back."],
+            ["R",1,"Side Lying Series","Side-Lying Bicep Pull","1 Blue","None",1,"Lie side-facing, pull strap toward shoulder with top arm."],
+            ["R",1,"Side Lying Series","Side-Lying Inner Thigh Lift","1 Blue","None",1,"Bottom leg in strap, lift upward against spring resistance."],
+            ["R",1,"Side Lying Series","Side-Lying Fire Hydrant in Strap","1 Blue","None",1,"Top knee bent 90°, lift knee laterally targeting gluteus medius."],
+            ["R",1,"Side Lying Series","Side-Lying Bicycle Kicks","1 Blue","None",1,"Pedal top leg in fluid bicycle motion against strap tension."],
+            ["R",1,"Side Lying Series","Side-Lying Straight Leg Sweep","1 Blue","None",1,"Keep top leg parallel to floor, sweep forward to 90° and return."],
+            ["R",1,"Side Lying Series","Side-Lying Abductor Lift","1 Blue","None",1,"Lift top leg straight up to ceiling against strap tension."],
+            ["R",2,"Side Lying Series","Side Clamshell with Pilates Ball","1 Blue","Yoga Ball",1,"Squeeze soft ball between knees during side-lying clamshell open."],
+            ["R",2,"Side Lying Series","Side-Lying Leg Press with Block","1 Red, 1 Blue","Yoga Block",1,"Rest head on yoga block, press footbar with top leg in side-lying pose."],
+            ["R",2,"Side Lying Series","Magic Circle Side Clamshell Press","1 Blue","Magic Circle",1,"Compress magic circle between outer knees during side clamshell."],
+            ["R",2,"Side Lying Series","Resistance Band Side Leg Sweep","1 Blue","Resistance Band",1,"Band wrapped around knees, sweep top leg against double resistance."],
+            ["R",2,"Side Lying Series","Box Side-Lying Leg Press","1 Red, 1 Blue","Box",1,"Lie on side on box, press top foot against footbar with square hips."],
+            ["R",2,"Side Lying Series","Jumpboard Side Rebound Kick","1 Red","Jumpboard",1,"Lie side-lying, perform single-leg rebounds off jumpboard surface."],
+            ["R",2,"Side Lying Series","Side Leg Circles with Ball","1 Blue","Yoga Ball",1,"Squeeze ball behind top knee while drawing leg circles in strap."],
+            ["R",2,"Side Lying Series","Magic Circle Side Inner Thigh Press","1 Blue","Magic Circle",1,"Place circle between ankles, press top leg down into ring."],
+            ["R",2,"Side Lying Series","Band Resisted Side Bicycle Kicks","1 Blue","Resistance Band",1,"Loop band around arches, pedal top leg in side-lying bicycle."],
+            ["R",2,"Side Lying Series","Box Side Plank Press","1 Red","Box",1,"Forearm on box, hold side plank while sliding carriage with feet."],
+            ["R",3,"Side Lying Series","Side Plank Press on Carriage","1 Red","None",1,"Forearm on box/carriage, lift hips into side plank, slide carriage out."],
+            ["R",3,"Side Lying Series","Side Bend on Short Box","All Springs","Box",1,"Hook feet in strap, lateral flexion down over side of box, curl up."],
+            ["R",3,"Side Lying Series","Side Plank with Magic Circle Squeeze","1 Red","Magic Circle",1,"Hold high side plank, squeeze magic circle between ankles."],
+            ["R",3,"Side Lying Series","Resistance Band Side Plank Leg Lift","1 Red","Resistance Band",1,"Hold side plank, lift top leg straight up against heavy band pull."],
+            ["R",3,"Side Lying Series","Ball Balance Side Plank Slide","1 Red","Yoga Ball",1,"Forearm rested on soft ball, drive side plank carriage slides."],
+            ["R",3,"Side Lying Series","Jumpboard Side Plank Rebound","1 Red","Jumpboard",1,"Hold side plank on carriage, rebound off jumpboard with bottom leg."],
+            ["R",3,"Side Lying Series","Block Between Knee Side Plank Twist","1 Red","Yoga Block",1,"Squeeze block between knees in side plank, rotate top arm under ribcage."],
+            ["R",3,"Side Lying Series","Resistance Band Side Bend on Box","All Springs","Box, Band",1,"Lateral side bend over box pulling resistance band overhead."],
+            ["R",3,"Side Lying Series","Magic Circle Side Plank Thread Needle","1 Red","Magic Circle",1,"Hold side plank, thread magic circle under waist and reach high."],
+            ["R",3,"Side Lying Series","Box Elevated Side Plank Star","1 Red","Box",1,"Foot elevated on box, hold side plank star pose with leg lifted."],
+            ["R",1,"Kneeling Series","Knee Stretches: Round Back","2 Red","None",0,"Kneel facing bar, rounded spine, press carriage back with lower abs."],
+            ["R",1,"Kneeling Series","Knee Stretches: Flat Back","2 Red","None",0,"Neutral flat spine, press carriage back using glutes and hamstrings."],
+            ["R",1,"Kneeling Series","Kneeling Thigh Stretch","1 Red, 1 Blue","None",0,"Hinge back from knees, keeping straight line from head to knees."],
+            ["R",1,"Kneeling Series","Kneeling Single Arm Row","1 Red","None",1,"Single arm strap row in tall kneeling, resisting torso rotation."],
+            ["R",1,"Kneeling Series","Kneeling Overhead Tricep Extension","1 Red","None",0,"Elbows bent by ears, press straps straight up toward ceiling."],
+            ["R",1,"Kneeling Series","Kneeling Side Arm Pull","1 Blue","None",1,"Kneel side-facing straps, draw handle across waist to opposite hip."],
+            ["R",1,"Kneeling Series","Kneeling Cat Stretch Glide","1 Red","None",0,"Hands on footbar, round spine to push carriage out, scoop in."],
+            ["R",1,"Kneeling Series","Kneeling Chest Expansion","1 Red","None",0,"Tall kneeling, press arms straight back past hips with open collarbones."],
+            ["R",1,"Kneeling Series","Kneeling Arm Reaches","1 Red","None",0,"Kneel upright, reach straps forward at shoulder height."],
+            ["R",1,"Kneeling Series","Kneeling Quad Stretch","1 Red","None",1,"Kneel facing bar, press carriage back to open rear quad and hip flexor."],
+            ["R",2,"Kneeling Series","Knee Stretches with Pilates Ball","2 Red","Yoga Ball",0,"Squeeze soft ball between thighs during round back knee stretches."],
+            ["R",2,"Kneeling Series","Kneeling Thigh Stretch with Block","1 Red, 1 Blue","Yoga Block",0,"Hold yoga block between hands overhead during kneeling thigh stretch hinge."],
+            ["R",2,"Kneeling Series","Magic Circle Kneeling Chest Flyes","1 Blue","Magic Circle",0,"Compress magic circle between palms while executing kneeling arm pulls."],
+            ["R",2,"Kneeling Series","Resistance Band Kneeling Salute","1 Red","Resistance Band",0,"Band wrapped around back, press straps forward in 45° salute."],
+            ["R",2,"Kneeling Series","Box Kneeling Arm Pulls","1 Red","Box",0,"Kneel on box facing straps, pull handles to hips with upright posture."],
+            ["R",2,"Kneeling Series","Jumpboard Kneeling Arm Press","1 Red, 1 Blue","Jumpboard",0,"Kneel facing jumpboard, press hands against board to move carriage."],
+            ["R",2,"Kneeling Series","Kneeling Single Arm Row with Ball","1 Red","Yoga Ball",1,"Squeeze ball between thighs while driving single arm strap row."],
+            ["R",2,"Kneeling Series","Magic Circle Kneeling Side Arm Pull","1 Blue","Magic Circle",1,"Hold magic circle in non-working hand while pulling single arm strap."],
+            ["R",2,"Kneeling Series","Band Resisted Kneeling Thigh Stretch","1 Red, 1 Blue","Resistance Band",0,"Loop band around waist anchored to frame, drive hips against band pull."],
+            ["R",2,"Kneeling Series","Box Kneeling Single Arm Row","1 Red","Box",1,"Kneel on box, pull single strap to chest maintaining tall posture."],
+            ["R",3,"Kneeling Series","Knee Stretches: Knees Off","2 Red","None",0,"Hover knees 1 inch off carriage, press carriage out in active plank pose."],
+            ["R",3,"Kneeling Series","Knees Off with Magic Circle Squeeze","2 Red","Magic Circle",0,"Hover knees off carriage, squeeze magic circle between ankles in plank."],
+            ["R",3,"Kneeling Series","Resistance Band Knees Off Press","2 Red","Resistance Band",0,"Loop band around knees, hover off carriage and slide back/forth."],
+            ["R",3,"Kneeling Series","Ball Balance Kneeling Thigh Stretch","1 Red","Yoga Ball",0,"Kneel on soft ball on carriage, hinge back into thigh stretch."],
+            ["R",3,"Kneeling Series","Box Knees Off Plank Press","2 Red","Box",0,"Feet on box, knees hovering off carriage, drive carriage out with abs."],
+            ["R",3,"Kneeling Series","Jumpboard Knees Off Sprint","2 Red","Jumpboard",0,"Hands on jumpboard, knees hovering off carriage, sprint carriage back/forth."],
+            ["R",3,"Kneeling Series","Block Between Ankle Knees Off Pulse","2 Red","Yoga Block",0,"Squeeze block between ankles, hover knees, pulse carriage 2 inches."],
+            ["R",3,"Kneeling Series","Resistance Band Kneeling Arm Flyes","1 Blue","Resistance Band",0,"Tall kneeling balance, execute wide arm flyes against heavy band."],
+            ["R",3,"Kneeling Series","Magic Circle Knees Off Twist","2 Red","Magic Circle",0,"Hover knees off carriage, rotate hips right and left holding circle."],
+            ["R",3,"Kneeling Series","Box Kneeling Overhead Tricep Press","1 Red","Box",0,"Kneel tall on box, drive heavy tricep extension overhead against straps."],
+            ["R",1,"Plank Series","Plank Knee Tuck / Jackknife","1 Red","None",0,"Plank stance, pull knees into chest sliding carriage forward."],
+            ["R",1,"Plank Series","Bear Plank Hold & Pulse","2 Red","None",0,"Knees bent under hips hovering off carriage, pulse carriage 2 inches."],
+            ["R",1,"Plank Series","Forearm Plank Carriage Hold","1 Red","None",0,"Forearms on carriage, toes on platform, hold rigid plank line."],
+            ["R",1,"Plank Series","Oblique Plank Knee Tucks","1 Red","None",1,"Draw knees toward left elbow, then right elbow, rotating waist."],
+            ["R",1,"Plank Series","Modified Plank on Footbar","1 Red, 1 Blue","None",0,"Knees on carriage, hands on footbar, push carriage away with arms."],
+            ["R",1,"Plank Series","Plank Saw Forward & Back","1 Red","None",0,"Hold high plank on bar, rock shoulders forward and back over wrists."],
+            ["R",1,"Plank Series","Single Leg Plank Hold","1 Red, 1 Blue","None",1,"Hold high plank on footbar, float one leg into air without arching back."],
+            ["R",1,"Plank Series","Plank Step-Out Series","1 Red","None",1,"Hold high plank, step one foot out to side platform and return."],
+            ["R",1,"Plank Series","Wide Stance Plank Hold","1 Red, 1 Blue","None",0,"Place feet wide against shoulder blocks, maintain rigid core line."],
+            ["R",1,"Plank Series","Plank Hip Dips","1 Red","None",1,"Hold high plank, dip right hip 2 inches toward carriage, then left."],
+            ["R",2,"Plank Series","Forearm Plank Carriage Glides with Box","1 Red","Box",0,"Forearms on box, toes on carriage, slide carriage away 3-6 inches."],
+            ["R",2,"Plank Series","Bear Plank with Pilates Ball Squeeze","2 Red","Yoga Ball",0,"Squeeze soft ball between knees during bear plank carriage pulses."],
+            ["R",2,"Plank Series","Magic Circle Plank Knee Tucks","1 Red","Magic Circle",0,"Squeeze circle between ankles while pulling knees into chest in plank."],
+            ["R",2,"Plank Series","Resistance Band Saw Plank","1 Red","Resistance Band",0,"Band around forearms, rock shoulders forward and back in forearm plank."],
+            ["R",2,"Plank Series","Block Squeeze Plank Jackknife","1 Red","Yoga Block",0,"Squeeze yoga block between knees while driving plank jackknife."],
+            ["R",2,"Plank Series","Jumpboard Plank Press","1 Red, 1 Blue","Jumpboard",0,"Hands on jumpboard, toes on carriage, press carriage out with core."],
+            ["R",2,"Plank Series","Single Leg Plank with Ball Balance","1 Red","Yoga Ball",1,"Non-working shin rested on soft ball, hold single leg plank."],
+            ["R",2,"Plank Series","Magic Circle Oblique Plank Tuck","1 Red","Magic Circle",1,"Hold circle between knees, draw knees to opposite elbow in plank."],
+            ["R",2,"Plank Series","Band Resisted Single Leg Plank","1 Red, 1 Blue","Resistance Band",1,"Band around working foot, float active leg high in plank pose."],
+            ["R",2,"Plank Series","Box Forearm Plank Saw","1 Red","Box",0,"Forearms on box, slide carriage away using shoulders and core."],
+            ["R",3,"Plank Series","Front Control / Plank Press","1 Red, 1 Blue","None",0,"Hands on footbar, toes on carriage, press carriage out with shoulders."],
+            ["R",3,"Plank Series","Plank to Pike / Elephant Plank","1 Red","None",0,"High plank stance, lift hips straight up to ceiling using deep abs."],
+            ["R",3,"Plank Series","Plank Push-Up on Footbar","1 Red, 1 Blue","None",0,"Maintain rigid plank alignment while performing tricep push-ups."],
+            ["R",3,"Plank Series","Side Plank with Carriage Slide","1 Blue","None",1,"Side plank on elbow, push carriage out with bottom leg."],
+            ["R",3,"Plank Series","Magic Circle Plank to Pike","1 Red","Magic Circle",0,"Squeeze magic circle between ankles, lift hips to high pike from plank."],
+            ["R",3,"Plank Series","Resistance Band Plank Push-Up","1 Red, 1 Blue","Resistance Band",0,"Band across back, perform plank push-ups against double spring/band pull."],
+            ["R",3,"Plank Series","Ball Balance Plank Push-Up","1 Red","Yoga Ball",0,"Hands rested on soft ball on bar, perform plank push-ups."],
+            ["R",3,"Plank Series","Box Plank Rebound Sprint","1 Red","Box",0,"Hands on box, toes on carriage, sprint feet in/out rapidly."],
+            ["R",3,"Plank Series","Jumpboard Plank Jack Sprint","1 Red","Jumpboard",0,"Hands on jumpboard, jump feet wide and close in rapid plank jacks."],
+            ["R",3,"Plank Series","Block Squeeze Single Leg Pike","1 Red","Yoga Block",1,"Squeeze block behind active knee, lift hips to single leg pike."],
+            ["R",1,"Standing Series","Standing Side Splits","1 Blue","None",1,"One foot on platform, one on carriage, press legs apart smoothly."],
+            ["R",1,"Standing Series","Standing Front Splits","1 Red","None",1,"Lunge stance, front foot on platform, press carriage back with rear leg."],
+            ["R",1,"Standing Series","Standing Skate / Skater Press","1 Blue","None",1,"Soft squat stance, press carriage out laterally with active leg."],
+            ["R",1,"Standing Series","Standing Adductor Pull-In","1 Yellow","None",1,"Press carriage out, use inner thighs to squeeze carriage back to stopper."],
+            ["R",1,"Standing Series","Standing Reverse Lunge","1 Red","None",1,"Face back of reformer, slide carriage away into deep glute lunge."],
+            ["R",1,"Standing Series","Standing Plié Squat Press","1 Red","None",0,"Turn toes out 45°, sink into deep plié squat while sliding carriage."],
+            ["R",1,"Standing Series","Standing Abductor Glide","1 Blue","None",1,"Stand tall, slide carriage out laterally maintaining upright torso."],
+            ["R",1,"Standing Series","Standing Single Leg Balance Lift","1 Yellow","None",1,"Balance on platform leg, float active carriage leg 2 inches laterally."],
+            ["R",1,"Standing Series","Standing Curtsy Lunge Press","1 Blue","None",1,"Cross active leg behind, sink into glute while sliding carriage."],
+            ["R",1,"Standing Series","Standing Parallel Split Glide","1 Blue","None",0,"Feet parallel, slide carriage open smoothly, squeeze back in."],
+            ["R",2,"Standing Series","Standing Side Split with Band Reach","1 Blue","Resistance Band",1,"Slide carriage wide while pulling resistance band overhead."],
+            ["R",2,"Standing Series","Standing Skater with Yoga Block","1 Blue","Yoga Block",1,"Squeeze yoga block between hands at chest during skater press."],
+            ["R",2,"Standing Series","Magic Circle Standing Adductor Pull","1 Yellow","Magic Circle",1,"Hold circle between palms, press inward while squeezing adductors."],
+            ["R",2,"Standing Series","Standing Front Lunge with Pilates Ball","1 Red","Yoga Ball",1,"Hold soft ball overhead while executing standing front lunge press."],
+            ["R",2,"Standing Series","Box Standing Lunge Press","1 Blue","Box",1,"Front foot elevated on box on platform, press carriage back in lunge."],
+            ["R",2,"Standing Series","Jumpboard Standing Rebound Press","1 Red","Jumpboard",1,"Rebound off jumpboard from standing lunge stance."],
+            ["R",2,"Standing Series","Single Leg Squat with Band Pull","1 Red","Resistance Band",1,"All weight on standing leg, pull band across chest during single squat."],
+            ["R",2,"Standing Series","Magic Circle Standing Side Split","1 Blue","Magic Circle",1,"Hold circle at chest, press wide into standing side split."],
+            ["R",2,"Standing Series","Block Squeeze Standing Curtsy","1 Blue","Yoga Block",1,"Hold yoga block at chest, execute standing curtsy lunge press."],
+            ["R",2,"Standing Series","Box Standing Skater Glide","1 Blue","Box",1,"Standing leg on box, slide carriage out laterally into skater press."],
+            ["R",3,"Standing Series","Standing Balance Lunge","1 Blue","None",1,"Stand on platform, press carriage away without touching hands down."],
+            ["R",3,"Standing Series","Standing Single Leg Squat","1 Red","None",1,"Weight on platform leg, sink into heel while carriage slides."],
+            ["R",3,"Standing Series","Standing Balance T-Pike","1 Blue","None",1,"Hinge forward on standing leg, extend rear leg parallel to ceiling."],
+            ["R",3,"Standing Series","Standing Rotational Woodchopper","1 Red","Resistance Band",1,"Stand side-facing, pull band diagonally across body into full rotation."],
+            ["R",3,"Standing Series","Magic Circle Standing Balance Split","1 Yellow","Magic Circle",1,"Squeeze circle overhead while balancing in wide side split."],
+            ["R",3,"Standing Series","Resistance Band Standing Arabesque","1 Blue","Resistance Band",1,"Loop band around active foot, lift rear leg into arabesque balance."],
+            ["R",3,"Standing Series","Ball Balance Standing Single Squat","1 Red","Yoga Ball",1,"Standing foot rested on soft ball, execute single leg squat."],
+            ["R",3,"Standing Series","Box Standing Arabesque Rebound","1 Blue","Box",1,"Standing leg on box, perform single leg arabesque leaps."],
+            ["R",3,"Standing Series","Jumpboard Standing Cardio Lunge","1 Red","Jumpboard",1,"Explode off jumpboard in continuous standing cardio lunge sequence."],
+            ["R",3,"Standing Series","Block Between Knee Standing Split Pulse","1 Yellow","Yoga Block",1,"Pinch block between thighs, pulse carriage in wide standing split."],
+            ["R",1,"Elephant Series","Elephant: Flat Back","2 Red","None",0,"Heels flat on carriage, hands on bar, push/pull carriage with abs."],
+            ["R",1,"Elephant Series","Elephant: Round Back","2 Red","None",0,"C-curve spine, nose to navel, drive carriage using lower abdominals."],
+            ["R",1,"Elephant Series","Elephant Relevé High Heels","2 Red","None",0,"Lift heels high off carriage, maintain deep pike curve throughout."],
+            ["R",1,"Elephant Series","Wide Stance Elephant","2 Red","None",0,"Place feet wide against shoulder blocks, pull carriage in firmly."],
+            ["R",1,"Elephant Series","Elephant Pulse at Stopper","2 Red","None",0,"Micro-pulse carriage 2 inches from stopper, firing low abs."],
+            ["R",1,"Elephant Series","Elephant Heel Lower & Lift","2 Red","None",0,"Drive carriage out, lower and lift heels at full carriage extension."],
+            ["R",1,"Elephant Series","Single Leg Elephant Touch","2 Red","None",1,"Lift one leg 2 inches off carriage, pull carriage in with single leg."],
+            ["R",1,"Elephant Series","Elephant Spine Articulation","2 Red","None",0,"Wave spine from round back Elephant into flat back extension."],
+            ["R",1,"Elephant Series","Elephant Knee Drive","2 Red","None",1,"Draw single knee to chest at top of carriage return."],
+            ["R",1,"Elephant Series","Parallel Feet Elephant Glide","2 Red","None",0,"Keep feet parallel against blocks, slide carriage smoothly."],
+            ["R",2,"Elephant Series","Elephant with Pilates Ball Between Knees","2 Red","Yoga Ball",0,"Squeeze soft ball between knees during Elephant round back."],
+            ["R",2,"Elephant Series","Single Leg Elephant on Yoga Block","2 Red","Yoga Block",1,"Place active foot on yoga block, slide carriage using lower abs."],
+            ["R",2,"Elephant Series","Magic Circle Elephant Squeeze","2 Red","Magic Circle",0,"Compress magic circle between ankles while pulling carriage in."],
+            ["R",2,"Elephant Series","Resistance Band Elephant Press","2 Red","Resistance Band",0,"Band wrapped around hips, pull carriage in against band tension."],
+            ["R",2,"Elephant Series","Box Elevated Elephant Glide","2 Red","Box",0,"Hands on box, heels on carriage, pull carriage to stopper with core."],
+            ["R",2,"Elephant Series","Jumpboard Elephant Rebound","2 Red","Jumpboard",0,"Hands on jumpboard, rebound carriage in/out in Elephant stance."],
+            ["R",2,"Elephant Series","Single Leg Elephant with Ball","2 Red","Yoga Ball",1,"Squeeze ball behind non-working knee during single leg Elephant."],
+            ["R",2,"Elephant Series","Magic Circle Elephant Chest Press","2 Red","Magic Circle",0,"Press magic circle between hands on footbar while gliding."],
+            ["R",2,"Elephant Series","Band Resisted Single Leg Elephant","2 Red","Resistance Band",1,"Loop band around floating ankle, draw carriage in with active foot."],
+            ["R",2,"Elephant Series","Box Single Leg Elephant","2 Red","Box",1,"Hands elevated on box, drive single leg Elephant carriage pull."],
+            ["R",3,"Elephant Series","Single Leg Elephant","2 Red","None",1,"Lift one leg straight back, slide carriage using supporting leg/core."],
+            ["R",3,"Elephant Series","Elephant with Arabesque Lift","1 Red, 1 Blue","None",1,"Lift rear leg high into air as carriage presses away."],
+            ["R",3,"Elephant Series","Elephant with Single Arm Reach","1 Red, 1 Blue","None",1,"Reach one hand to opposite ankle, hold diagonal core pull."],
+            ["R",3,"Elephant Series","Elephant to Up-Stretch Flow","2 Red","None",0,"Dynamic flow from pike Elephant into arched thoracic extension."],
+            ["R",3,"Elephant Series","Magic Circle Single Leg Arabesque","1 Red, 1 Blue","Magic Circle",1,"Hold circle in hand while lifting rear leg into arabesque Elephant."],
+            ["R",3,"Elephant Series","Resistance Band Elephant Arabesque","1 Red, 1 Blue","Resistance Band",1,"Band anchored to foot, drive high arabesque lift during Elephant."],
+            ["R",3,"Elephant Series","Ball Balance Single Leg Elephant","2 Red","Yoga Ball",1,"Supporting foot balanced on soft ball, drive single Elephant pull."],
+            ["R",3,"Elephant Series","Box Single Leg Arabesque Glide","1 Red, 1 Blue","Box",1,"Hands on box, float active leg high into arabesque carriage glide."],
+            ["R",3,"Elephant Series","Jumpboard Single Leg Elephant Rebound","2 Red","Jumpboard",1,"Rapid single-leg rebounds off jumpboard from Elephant pike pose."],
+            ["R",3,"Elephant Series","Block Between Ankle Single Arabesque","1 Red, 1 Blue","Yoga Block",1,"Squeeze block behind active knee, lift leg into high arabesque Elephant."],
+            ["R",1,"Short Box Series","Short Box: Round Back C-Curve","All Springs","Box",0,"Feet hooked under strap, scoop lower abs to roll back into C-curve."],
+            ["R",1,"Short Box Series","Short Box: Flat Back Hinge","All Springs","Box",0,"Sit tall on box, hinge back from hips maintaining flat, neutral spine."],
+            ["R",1,"Short Box Series","Short Box: Side-to-Side Flexion","All Springs","Box",1,"Sit tall, reach arms overhead, lateral side bend right and left."],
+            ["R",1,"Short Box Series","Short Box: Oblique Twist","All Springs","Box",1,"Hinge back 45°, rotate torso to side, firing obliques and deep core."],
+            ["R",1,"Short Box Series","Short Box: Seated Spine Stacking","All Springs","Box",0,"Roll back 45°, articulate spine forward and re-stack tall."],
+            ["R",1,"Short Box Series","Short Box: Single Leg Hinge","All Springs","Box",1,"Unhook one foot, hinge back 30° maintaining level pelvis."],
+            ["R",1,"Short Box Series","Short Box: Arm Reach Lean","All Springs","Box",0,"Lean back 30°, reach arms to ceiling, hold 3 seconds."],
+            ["R",1,"Short Box Series","Short Box: C-Curve Pulses","All Springs","Box",0,"Hold lowest point of C-curve, pulse lower abs 2 inches backward."],
+            ["R",1,"Short Box Series","Short Box: Seated Twist & Reach","All Springs","Box",1,"Rotate ribcage 45°, reach hands toward rear corner of carriage."],
+            ["R",1,"Short Box Series","Short Box: Hug a Tree Lean","All Springs","Box",0,"Circle arms in front of chest, hinge back with flat spine."],
+            ["R",2,"Short Box Series","Short Box Lean with Pilates Ball","All Springs","Box, Yoga Ball",0,"Place soft ball behind sacrum, roll back 45° and pulse lower abs."],
+            ["R",2,"Short Box Series","Short Box Hinge with Yoga Block","All Springs","Box, Yoga Block",0,"Hold yoga block overhead while hinging back with flat spine."],
+            ["R",2,"Short Box Series","Magic Circle Short Box Oblique Twist","All Springs","Box, Magic Circle",1,"Squeeze circle between hands, rotate ribcage at lowest hinge point."],
+            ["R",2,"Short Box Series","Resistance Band Short Box Flat Back","All Springs","Box, Resistance Band",0,"Pull band taut overhead while executing flat back hinge on box."],
+            ["R",2,"Short Box Series","Short Box Tree Hamstring Stretch","All Springs","Box",1,"Climb up single leg, extend back over box into supported stretch."],
+            ["R",2,"Short Box Series","Jumpboard Short Box Foot Press","All Springs","Box, Jumpboard",0,"Feet pressed against jumpboard surface, hinge back into C-curve."],
+            ["R",2,"Short Box Series","Short Box Single Leg Lean with Ball","All Springs","Box, Yoga Ball",1,"Ball behind lower back, float one foot off strap during roll-back."],
+            ["R",2,"Short Box Series","Magic Circle Short Box C-Curve","All Springs","Box, Magic Circle",0,"Squeeze circle between hands while rolling back into deep C-curve."],
+            ["R",2,"Short Box Series","Band Resisted Short Box Twist","All Springs","Box, Resistance Band",1,"Pull band across body while rotating torso in 45° hinge."],
+            ["R",2,"Short Box Series","Short Box Tree with Block Squeeze","All Springs","Box, Yoga Block",1,"Squeeze yoga block against chest while climbing up Tree leg."],
+            ["R",3,"Short Box Series","Short Box: The Tree Full Extension","All Springs","Box",1,"Climb up single leg, extend completely back over box to floor."],
+            ["R",3,"Short Box Series","Short Box: Around the World","All Springs","Box",0,"Circle torso smoothly from C-curve, side bend, flat back, to side bend."],
+            ["R",3,"Short Box Series","Short Box: Full Spine Extension","All Springs","Box",0,"Arch completely back over box, opening thoracic spine and chest."],
+            ["R",3,"Short Box Series","Single Leg Flat Back Hinge","All Springs","Box",1,"Extend one leg off box while hinging back with flat spine."],
+            ["R",3,"Short Box Series","Magic Circle Around the World","All Springs","Box, Magic Circle",0,"Hold circle overhead while executing full 360° spinal circle over box."],
+            ["R",3,"Short Box Series","Resistance Band Tree Extension","All Springs","Box, Resistance Band",1,"Loop band around active foot, climb leg and extend back over box."],
+            ["R",3,"Short Box Series","Ball Balance Short Box Teaser","All Springs","Box, Yoga Ball",0,"Rest sacrum on soft ball, sweep arms to toes in high Teaser on box."],
+            ["R",3,"Short Box Series","Box Full Extension with Magic Circle","All Springs","Box, Magic Circle",0,"Hold magic circle overhead, arch back fully over box to floor."],
+            ["R",3,"Short Box Series","Jumpboard Short Box Rebound Lean","All Springs","Box, Jumpboard",0,"Lean back 45°, drive feet against jumpboard in explosive rebounds."],
+            ["R",3,"Short Box Series","Block Between Ankle Single Tree","All Springs","Box, Yoga Block",1,"Pinch block behind non-working knee, climb Tree leg into full extension."],
+            ["R",1,"Long Box Series","Jumpboard: Parallel Feet Jumps","2 Red","Jumpboard",0,"Springy rebound off jumpboard, soft toe-ball-heel landing mechanics."],
+            ["R",1,"Long Box Series","Jumpboard: Pilates V Jumps","2 Red","Jumpboard",0,"Jump with heels together, toes turned out 45°, land softly."],
+            ["R",1,"Long Box Series","Jumpboard: Running in Air","1 Red, 1 Blue","Jumpboard",1,"Switch legs mid-air in steady, controlled jogging cadence."],
+            ["R",1,"Long Box Series","Jumpboard: Wide Stance Jumps","2 Red","Jumpboard",0,"Jump with feet wide at upper corners of jumpboard surface."],
+            ["R",1,"Long Box Series","Jumpboard: Single Leg Rebound","1 Red, 1 Blue","Jumpboard",1,"Jump and land on single foot, keeping pelvis completely level."],
+            ["R",1,"Long Box Series","Jumpboard: Heel Press Rebound","2 Red","Jumpboard",0,"Drive jumps specifically through heels to engage posterior chain."],
+            ["R",1,"Long Box Series","Jumpboard: Mid-Range Pulse Jumps","2 Red","Jumpboard",0,"Low-amplitude rapid jumps without fully extending knees."],
+            ["R",1,"Long Box Series","Jumpboard: Relevé Toe Jumps","1 Red, 1 Blue","Jumpboard",0,"High relevé stance jumps, springing off balls of feet cleanly."],
+            ["R",1,"Long Box Series","Jumpboard: Alternating Single Hops","1 Red, 1 Blue","Jumpboard",1,"Hop 2 times right foot, 2 times left foot in rhythmic pattern."],
+            ["R",1,"Long Box Series","Jumpboard: Staggered Foot Jumps","2 Red","Jumpboard",1,"Jump with one foot high, one foot low on jumpboard surface."],
+            ["R",2,"Long Box Series","Jumpboard Jumps with Pilates Ball Squeeze","2 Red","Jumpboard, Yoga Ball",0,"Squeeze soft ball between knees during parallel jumpboard rebounds."],
+            ["R",2,"Long Box Series","Jumpboard Single Leg Hop on Block","1 Red, 1 Blue","Jumpboard, Yoga Block",1,"Non-working foot rested on yoga block, execute single leg hops."],
+            ["R",2,"Long Box Series","Magic Circle Jumpboard Inner Thigh Press","2 Red","Jumpboard, Magic Circle",0,"Maintain magic circle squeeze between thighs on jumpboard rebounds."],
+            ["R",2,"Long Box Series","Resistance Band Jumpboard Scissors","1 Red, 1 Blue","Jumpboard, Band",1,"Band around ankles, switch scissor legs mid-air against resistance."],
+            ["R",2,"Long Box Series","Box Elevated Jumpboard Rebounds","2 Red","Jumpboard, Box",0,"Upper back rested on box, drive explosive jumps off jumpboard."],
+            ["R",2,"Long Box Series","Jumpboard Ski Jumps with Ball","1 Red, 1 Blue","Jumpboard, Yoga Ball",0,"Hold soft ball between ankles, swing feet side-to-side mid-air."],
+            ["R",2,"Long Box Series","Magic Circle Overhead Jumpboard Press","2 Red","Jumpboard, Magic Circle",0,"Hold circle overhead, drive rapid jumpboard cardio intervals."],
+            ["R",2,"Long Box Series","Band Resisted Single Leg Jumpboard Sprint","1 Red, 1 Blue","Jumpboard, Band",1,"Band around working knee, drive rapid single leg jumpboard sprint."],
+            ["R",2,"Long Box Series","Box Single Leg Jumpboard Rebound","1 Red, 1 Blue","Jumpboard, Box",1,"Lie on side on box, perform single leg jumpboard cardio hops."],
+            ["R",2,"Long Box Series","Yoga Block Chest Press Jumpboard Jumps","2 Red","Jumpboard, Yoga Block",0,"Press block between palms at chest while driving wide jumps."],
+            ["R",3,"Long Box Series","Jumpboard Cardio Interval Sprints","1 Red, 1 Blue","Jumpboard",0,"Fast-paced jumps off board maintaining quick 1-second tempo."],
+            ["R",3,"Long Box Series","Jumpboard Scissors & Jack Jumps","1 Red, 1 Blue","Jumpboard",1,"Alternate scissor legs and wide jacks in continuous cardio rhythm."],
+            ["R",3,"Long Box Series","Jumpboard Tuck Jumps","1 Red, 1 Blue","Jumpboard",0,"Explode off board, pull knees toward chest before soft landing."],
+            ["R",3,"Long Box Series","Jumpboard Straddle Jumps","1 Red","Jumpboard",0,"Open legs wide in air, draw feet back together before touchdown."],
+            ["R",3,"Long Box Series","Magic Circle Straddle Jumpboard Explosions","1 Red","Jumpboard, Magic Circle",0,"Hold magic circle, explode into wide straddle jumps in mid-air."],
+            ["R",3,"Long Box Series","Resistance Band Single Leg Tuck Jump","1 Red","Jumpboard, Band",1,"Band around waist, jump off single leg tucking knee to chest."],
+            ["R",3,"Long Box Series","Ball Balance Single Leg Cardio Sprint","1 Red","Jumpboard, Yoga Ball",1,"Rest lower back on soft ball, drive rapid single leg cardio sprint."],
+            ["R",3,"Long Box Series","Box Jumpboard Power Burpee Transitions","1 Red","Jumpboard, Box",0,"Jump off board, hop up onto box in rapid cardio power sequence."],
+            ["R",3,"Long Box Series","Magic Circle Single Leg Scissors Jump","1 Red, 1 Blue","Jumpboard, Magic Circle",1,"Hold circle, switch scissor legs mid-air on single leg landings."],
+            ["R",3,"Long Box Series","Block Squeeze Single Leg Rebound Sprint","1 Red","Jumpboard, Yoga Block",1,"Squeeze block behind active knee, drive max-effort single leg rebounds."],
+            ["M",1,"Abs/Core","Single Leg Stretch","Bodyweight","None",1,"Hug one knee to chest extend opposite leg low to 45°."],
+            ["M",1,"Abs/Core","Rolling Like a Ball","Bodyweight","None",0,"Hug shins roll back to shoulder blades."],
+            ["M",2,"Abs/Core","The Hundred","Bodyweight","None",0,"Supine head/shoulders curled up."],
+            ["M",2,"Abs/Core","Double Leg Stretch","Bodyweight","None",0,"Reach arms back and legs forward sweep arms to hug knees."],
+            ["M",2,"Abs/Core","Single Straight Leg Stretch (Scissors)","Bodyweight","None",1,"Hold single ankle pulse leg toward face twice."],
+            ["M",2,"Abs/Core","Double Straight Leg Lower & Lift","Bodyweight","None",0,"Hands behind head lower straight legs down 45°."],
+            ["M",2,"Abs/Core","Criss-Cross (Oblique Twists)","Bodyweight","None",1,"Rotate upper body toward opposite knee extend straight leg low."],
+            ["M",2,"Abs/Core","The Roll Up","Bodyweight","None",0,"Roll up from mat one vertebra at a time reach past toes."],
+            ["M",3,"Abs/Core","Teaser 1 (Legs in Tabletop)","Bodyweight","None",0,"Roll up into V-sit posture arms reaching parallel to thighs."],
+            ["M",3,"Abs/Core","Corkscrew","Bodyweight","None",0,"Circle both straight legs together left-to-right massaging sacrum."],
+            ["M",1,"Arms","Arm Reaches","Bodyweight","None",1,"On hands and knees reach single arm straight forward at ear height."],
+            ["M",1,"Arms","Prone Arm Pulsing (Chest Expansion)","Bodyweight","None",0,"Lie prone lift chest slightly."],
+            ["M",1,"Arms","Prone T-Lifts","Bodyweight","None",0,"Prone arms in wide T."],
+            ["M",1,"Arms","Seated Arm Circles with Band","Bodyweight","Resistance Band",0,"Sit tall circle band overhead keeping shoulder packing."],
+            ["M",2,"Arms","Mat Pilates Push-Up","Bodyweight","None",0,"Walk hands out to plank perform 3 tricep push-ups."],
+            ["M",2,"Arms","Tricep Dips on Mat","Bodyweight","None",0,"Reverse tabletop pose bend elbows back to fire triceps."],
+            ["M",2,"Arms","Kneeling Arm Press with Band","Bodyweight","Resistance Band",0,"Tall kneeling hold band overhead."],
+            ["M",2,"Arms","Side-Lying Single-Arm Tricep Press","Bodyweight","None",1,"Lie on side wrap bottom arm."],
+            ["M",2,"Arms","Plank Shoulder Taps","Bodyweight","None",1,"High plank tap hand to opposite shoulder without hip rocking."],
+            ["M",3,"Arms","High Plank Walkouts","Bodyweight","None",0,"From standing walk hands out to long plank."],
+            ["M",1,"Balance","Standing Single-Leg Balance Knee Drive","Bodyweight","None",1,"Hold single foot off mat drive knee to hip height 30s."],
+            ["M",1,"Balance","Standing Tree Pose Balance","Bodyweight","None",1,"Place sole of foot on inner thigh hold hands at chest."],
+            ["M",2,"Balance","Standing Single-Leg Arabesque","Bodyweight","Yoga Block",1,"Hinge on standing leg extend trailing leg parallel."],
+            ["M",2,"Balance","Kneeling Bird-Dog Balance Hold","Bodyweight","None",1,"Hold opposite arm and leg parallel to floor 5s."],
+            ["M",2,"Balance","Standing Eagle Balance Fold","Bodyweight","None",1,"Cross thighs hinge torso forward holding balance."],
+            ["M",2,"Balance","Diagonal Balance Lift","Bodyweight","None",1,"Lift right arm and left leg pulse 1 inch upward."],
+            ["M",3,"Balance","High Plank Single-Arm Balance Hold","Bodyweight","None",1,"Hold high plank with one arm reached straight out."],
+            ["M",3,"Balance","Side Plank Single-Leg Lift","Bodyweight","None",1,"Side plank on forearm float top leg into wide star pose."],
+            ["M",3,"Balance","Teaser Balance Hold","Bodyweight","None",0,"Balance on sit-bones in perfect V-shape 10 seconds."],
+            ["M",3,"Balance","Single-Leg Squat Balance Reach","Bodyweight","None",1,"Sink into single heel reach opposite leg forward and back."],
+            ["M",1,"Bridging","Classic Shoulder Bridge","Bodyweight","None",0,"Peel spine off mat hold bridge."],
+            ["M",1,"Bridging","Bridge with Pilates Ball Squeeze","Bodyweight","Yoga Ball",0,"Squeeze ball between knees while articulating hips to ceiling."],
+            ["M",1,"Bridging","Wide Stance Glute Bridge","Bodyweight","None",0,"Feet wide at mat edges turn toes out."],
+            ["M",1,"Bridging","Articulating Spine Roll Bridge","Bodyweight","None",0,"Roll up through spine vertebra-by-vertebra lower down with control."],
+            ["M",2,"Bridging","Single-Leg Bridge Lift & Lower","Bodyweight","None",1,"Hold high bridge lift and lower one straight leg without hip dipping."],
+            ["M",2,"Bridging","High Relevé Bridge Pulses","Bodyweight","None",0,"Lift heels high pulse hips 2 inches up at top of bridge range."],
+            ["M",2,"Bridging","Bridge with Magic Circle Press","Bodyweight","Magic Circle",0,"Place circle around outer thighs press outwards into ring."],
+            ["M",2,"Bridging","Single-Leg Bridge Kicks","Bodyweight","None",1,"Kick extended leg to ceiling lower to knee level in high bridge."],
+            ["M",3,"Bridging","Single-Leg Hamstring Bridge Pull","Bodyweight","None",1,"Single-leg support drag heel isometric toward glute."],
+            ["M",3,"Bridging","Hamstring Walkout Bridge","Bodyweight","None",0,"High bridge walk feet out 3 steps."],
+            ["M",1,"Cardio","High Knee Running in Place","Bodyweight","None",1,"Sprint in place lifting knees to hip height."],
+            ["M",1,"Cardio","Jumping Jacks with Arm Presses","Bodyweight","Resistance Band",0,"Classic jumping jacks pulling band wide at chest."],
+            ["M",1,"Cardio","Fast Feet Toe Taps on Block","Bodyweight","Yoga Block",1,"Alternate rapid toe taps on top edge of block."],
+            ["M",2,"Cardio","Mountain Climbers","Bodyweight","None",1,"High plank drive knees rapidly to chest."],
+            ["M",2,"Cardio","Lateral Skater Bakes","Bodyweight","None",1,"Leap side-to-side sweeping rear leg behind."],
+            ["M",2,"Cardio","Speed Squat Pulses","Bodyweight","None",0,"Rapid squat pulses at mid-range 30 seconds."],
+            ["M",3,"Cardio","Full Burpees with Push-Up","Bodyweight","None",0,"Drop to plank perform tricep push-up."],
+            ["M",3,"Cardio","Plank Jacks & Knee Tucks","Bodyweight","None",0,"Combine 2 plank jacks with 2 knee tucks continuously."],
+            ["M",3,"Cardio","Commando Plank Sprints","Bodyweight","None",1,"Rapid forearm-to-high plank transitions."],
+            ["M",3,"Cardio","Star Jack Explosions","Bodyweight","None",0,"Squat low explode into star jump 20 reps."],
+            ["M",1,"Elephant","Mat Pike Heel Drops","Bodyweight","None",1,"Alternately press right and left heel to mat in pike pose."],
+            ["M",1,"Elephant","Wide Stance Mat Pike","Bodyweight","None",0,"Feet wide at mat edges press palms down into floor."],
+            ["M",2,"Elephant","Mat Pike Push & Lift","Bodyweight","None",0,"Downward pike stance draw abs in to lift hips higher."],
+            ["M",2,"Elephant","Pike Knee-to-Nose Tuck","Bodyweight","None",1,"Draw single knee to forehead at peak of pike stance."],
+            ["M",2,"Elephant","Mat Pike Pulse at Peak","Bodyweight","None",0,"Micro-pulse hips 2 inches higher using lower abs."],
+            ["M",2,"Elephant","Pike Relevé Heel Lifts","Bodyweight","None",0,"Rise high onto toes in pike pose lower heels slowly."],
+            ["M",3,"Elephant","Single-Leg Mat Pike Lift","Bodyweight","None",1,"Pike stance extend one leg straight up into air."],
+            ["M",3,"Elephant","Pike Shoulder Taps","Bodyweight","None",1,"Hold pike position tap single hand to opposite foot."],
+            ["M",3,"Elephant","Single-Leg Pike Ankle Tap","Bodyweight","None",1,"Reach hand back to tap standing leg ankle in pike."],
+            ["M",3,"Elephant","Mat Pike to Plank Wave Flow","Bodyweight","None",0,"Wave spine smoothly from pike forward into plank pose."],
+            ["M",1,"Flexibility","Hamstring Stretch with Strap","Bodyweight","Resistance Band",1,"Supine loop band around arch."],
+            ["M",1,"Flexibility","Figure-4 Glute Stretch","Bodyweight","None",1,"Cross ankle over opposite knee pull thigh to chest."],
+            ["M",1,"Flexibility","Seated Butterfly Fold Stretch","Bodyweight","None",0,"Soles together drop knees wide."],
+            ["M",1,"Flexibility","Low Lunge Hip Flexor Stretch","Bodyweight","None",1,"Drop rear knee to mat press hips forward into lunge."],
+            ["M",1,"Flexibility","Cobra Thoracic Chest Opener","Bodyweight","None",0,"Press up into gentle Cobra pulling shoulders back."],
+            ["M",1,"Flexibility","Downward Dog Calf & Spine Stretch","Bodyweight","None",0,"Inverted V-stance press heels toward floor."],
+            ["M",1,"Flexibility","Child's Pose Spine Elongation","Bodyweight","None",0,"Sit back on heels reach arms long on mat."],
+            ["M",1,"Flexibility","Standing Quad Stretch","Bodyweight","None",1,"Pull foot to glute keeping knees together."],
+            ["M",2,"Flexibility","Pigeon Pose Glute Stretch","Bodyweight","Yoga Block",1,"Fold front leg 90° extend rear leg long behind."],
+            ["M",2,"Flexibility","Seated Straddle Side Bend Stretch","Bodyweight","None",1,"Legs wide reach arm laterally over opposite leg."],
+            ["M",1,"Footwork","Mat Footwork Toe Taps","Bodyweight","None",0,"Supine knees in tabletop."],
+            ["M",1,"Footwork","Mat Footwork Flex & Point","Bodyweight","None",0,"Extend legs to 45° flex and point ankles with deep abdominal imprint."],
+            ["M",1,"Footwork","Pilates V Leg Presses","Bodyweight","Yoga Ball",0,"Squeeze ball between ankles extend legs to 45° in V-stance."],
+            ["M",1,"Footwork","Single-Leg Toe Taps in Tabletop","Bodyweight","None",1,"Alternate tapping single foot down keeping 90° knee angle."],
+            ["M",1,"Footwork","Wide Stance Leg Extensions","Bodyweight","Resistance Band",0,"Band around arches press legs out wide into V-split."],
+            ["M",2,"Footwork","Single-Leg Heel Lower & Lift","Bodyweight","None",1,"One leg extended high lower heel toward floor with neutral spine."],
+            ["M",2,"Footwork","Mat Running / Bicycle Legs","Bodyweight","None",1,"Pedal legs smoothly in air keeping hips completely quiet on mat."],
+            ["M",2,"Footwork","High Relevé Heel Presses","Bodyweight","None",0,"Lift hips slightly press toes into mat as if wearing high heels."],
+            ["M",2,"Footwork","Single-Leg Circle Taps","Bodyweight","None",1,"Draw small circles with toe before tapping mat surface."],
+            ["M",2,"Footwork","Mat Plié & Pulse","Bodyweight","Magic Circle",0,"Circle between knees pulse knees inward in tabletop pose."],
+            ["M",2,"Full Body Flows","Swimming to Cobra Extension Flow","Bodyweight","None",0,"Flutter arms/legs 10s press up into full Cobra."],
+            ["M",2,"Full Body Flows","Rolling Like a Ball to Squat Jump Flow","Bodyweight","None",0,"Roll back roll forward directly onto feet."],
+            ["M",2,"Full Body Flows","Bridge to Single-Leg Kick Combo","Bodyweight","None",1,"Lift hips into bridge kick active leg 3x."],
+            ["M",2,"Full Body Flows","Saw to Spine Stretch Forward Series","Bodyweight","None",1,"Rotate and saw toe return to center."],
+            ["M",3,"Full Body Flows","Teaser to Control Balance Flow","Bodyweight","None",0,"Roll up into Teaser roll over to shoulders."],
+            ["M",3,"Full Body Flows","Roll Up to Push-Up Flow","Bodyweight","None",0,"Roll up stand."],
+            ["M",3,"Full Body Flows","Side Plank to Thread the Needle Flow","Bodyweight","None",1,"Hold side plank thread top arm under upper body."],
+            ["M",3,"Full Body Flows","Boomerang to Teaser Series","Bodyweight","None",0,"Roll back cross legs."],
+            ["M",3,"Full Body Flows","Standing Lunge to Single-Leg Deadlift Flow","Bodyweight","None",1,"Reverse lunge transition directly into arabesque balance."],
+            ["M",3,"Full Body Flows","Forearm Plank Body Saw to Pike Flow","Bodyweight","None",0,"Slide shoulders forward/back 3x pike hips up."],
+            ["M",2,"Jumpboard","Mat Squat Jumps","Bodyweight","None",0,"Deep squat landing explode up driving arms overhead."],
+            ["M",2,"Jumpboard","Mat Scissor Cardio Jumps","Bodyweight","None",1,"Switch legs mid-air in continuous jumping stride."],
+            ["M",2,"Jumpboard","Wide Stance Sumo Jumps","Bodyweight","None",0,"Jump from wide squat stance touch floor between feet."],
+            ["M",2,"Jumpboard","Skater Lateral Jumps","Bodyweight","None",1,"Leap side to side landing on single foot in low squat."],
+            ["M",2,"Jumpboard","High Knee Cardio Sprint Jumps","Bodyweight","None",1,"Drive knees high in rapid jumping cadence."],
+            ["M",3,"Jumpboard","Single-Leg Mat Hops","Bodyweight","None",1,"Soft landing on single foot hop upward rapidly."],
+            ["M",3,"Jumpboard","Mat Tuck Jumps","Bodyweight","None",0,"Explode upward pull knees to chest mid-air."],
+            ["M",3,"Jumpboard","Mat Burpee Jumps","Bodyweight","None",0,"Drop to plank jump feet back in."],
+            ["M",3,"Jumpboard","Star Rebound Jumps","Bodyweight","None",0,"Open arms and legs wide mid-air into star pose."],
+            ["M",3,"Jumpboard","Single-Leg Pulse Hops","Bodyweight","None",1,"Low-amplitude single-leg hops on ball of foot."],
+            ["M",1,"Kneeling","Kneeling Cat-Cow Spine Stretch","Bodyweight","None",0,"Quadruped arch and round spine with deep breath sync."],
+            ["M",1,"Kneeling","Kneeling Arm & Leg Reach (Bird-Dog)","Bodyweight","None",1,"Reach opposite arm and leg long hold 2 seconds."],
+            ["M",1,"Kneeling","Kneeling Side Bend Stretch","Bodyweight","None",1,"Kneel tall reach top arm laterally overhead in side bend."],
+            ["M",1,"Kneeling","Kneeling Push-Ups","Bodyweight","None",0,"Knees on mat perform tricep push-ups keeping flat core."],
+            ["M",1,"Kneeling","Kneeling Quad Stretch","Bodyweight","None",1,"Reach back to hold rear ankle press hips forward."],
+            ["M",2,"Kneeling","Kneeling Thigh Stretch","Bodyweight","None",0,"Lean torso back from knees keeping straight head-to-knee line."],
+            ["M",2,"Kneeling","Kneeling Torso Twist","Bodyweight","Magic Circle",1,"Hold circle at chest rotate upper body right and left."],
+            ["M",2,"Kneeling","Kneeling Balance Hover","Bodyweight","None",0,"Hover knees 1 inch off mat from quadruped position."],
+            ["M",3,"Kneeling","Kneeling Side Kicks","Bodyweight","None",1,"Hand on mat top leg lifted parallel."],
+            ["M",3,"Kneeling","Kneeling Side Leg Lift","Bodyweight","None",1,"Kneel upright extend single leg sideways."],
+            ["M",1,"Legs & Glutes","Donkey Kicks","Bodyweight","None",1,"On hands and knees drive flexed foot up to ceiling."],
+            ["M",1,"Legs & Glutes","Fire Hydrants","Bodyweight","None",1,"Lift bent knee laterally to 90° targeting gluteus medius."],
+            ["M",1,"Legs & Glutes","Standing Mat Squats","Bodyweight","None",0,"Sit back into heels squat to 90°."],
+            ["M",1,"Legs & Glutes","Standing Sumo Squat Squeezes","Bodyweight","Magic Circle",0,"Wide stance squeeze magic circle at chest while squatting."],
+            ["M",2,"Legs & Glutes","Single-Leg Kick","Bodyweight","None",1,"Prone on elbows double pulse heel to glute."],
+            ["M",2,"Legs & Glutes","Reverse Lunge with Knee Drive","Bodyweight","None",1,"Step back into lunge drive rear knee up to chest at top."],
+            ["M",2,"Legs & Glutes","Curtsy Lunge Pulses","Bodyweight","None",1,"Cross working leg behind pulse 3 times at lowest point."],
+            ["M",2,"Legs & Glutes","Glute Rainbow Kicks","Bodyweight","None",1,"Quadruped tap leg left."],
+            ["M",3,"Legs & Glutes","Double Leg Kick","Bodyweight","None",0,"Prone kick both heels to butt muscles 3x."],
+            ["M",3,"Legs & Glutes","Single-Leg Deadlift Hinge","Bodyweight","None",1,"Hinge forward on standing leg extend trailing leg parallel."],
+            ["M",1,"Long Box","Prone Arm T-Lifts","Bodyweight","None",0,"Squeeze upper back blades to lift hands wide in T-shape."],
+            ["M",1,"Long Box","Prone Tricep Pulses","Bodyweight","None",0,"Arms along sides pulse hands up to ceiling 20 beats."],
+            ["M",2,"Long Box","Prone Breaststroke Pull","Bodyweight","None",0,"Lie prone sweep arms wide and back."],
+            ["M",2,"Long Box","Prone Swimming Kick","Bodyweight","None",0,"Flutter legs and arms in fast rhythm holding extension."],
+            ["M",2,"Long Box","Prone Single-Arm Reach","Bodyweight","None",1,"Reach single arm forward resisting chest dip."],
+            ["M",2,"Long Box","Prone Hamstring Double Kick","Bodyweight","None",0,"Double kick heels to butt muscles extend legs long."],
+            ["M",2,"Long Box","Prone Cobra Pulse","Bodyweight","None",0,"Hold high upper back extension pulse chest 1 inch up."],
+            ["M",2,"Long Box","Prone Y-to-W Arm Lifts","Bodyweight","None",0,"Move arms from Y-shape to W-shape squeezing rhomboids."],
+            ["M",2,"Long Box","Prone Leg Scissors","Bodyweight","None",0,"Open legs wide and cross right over left in prone pose."],
+            ["M",3,"Long Box","Prone Full Swan Arc","Bodyweight","None",0,"Arch chest and thighs off mat simultaneously."],
+            ["M",1,"Long Stretch Series","Cobra Spine Extension","Bodyweight","None",0,"Lie prone press chest up."],
+            ["M",1,"Long Stretch Series","Sphinx Forearm Hold","Bodyweight","None",0,"Prone on forearms draw collarbones wide."],
+            ["M",1,"Long Stretch Series","Prone Arm Pull-Backs","Bodyweight","Resistance Band",0,"Lie prone pull band across lower back while lifting chest."],
+            ["M",1,"Long Stretch Series","Cobra to Child's Pose Wave","Bodyweight","None",0,"Wave smoothly from upper back extension back to rested spine."],
+            ["M",2,"Long Stretch Series","Prone Swimming Flutter","Bodyweight","None",0,"Lie prone flutter arms and legs in opposition fast cadence."],
+            ["M",2,"Long Stretch Series","Single-Leg Cobra Extension","Bodyweight","None",1,"Lift chest while floating one leg off mat in prone pose."],
+            ["M",3,"Long Stretch Series","Full Plank Body Saw","Bodyweight","Yoga Block",0,"Forearm plank rock body forward and back over toes."],
+            ["M",3,"Long Stretch Series","Swan Dive","Bodyweight","None",0,"Arch up into Cobra rock forward onto chest floating legs."],
+            ["M",3,"Long Stretch Series","Long Plank Walkouts","Bodyweight","None",0,"Walk hands past shoulders into extended long plank."],
+            ["M",3,"Long Stretch Series","Swan Dive with Arms Wide","Bodyweight","None",0,"Rock forward in Swan Dive with arms extended into wide T."],
+            ["M",2,"Planks","High Plank Hold","Bodyweight","None",0,"Hold rigid plank line on hands firing abs."],
+            ["M",2,"Planks","Forearm Plank Hold","Bodyweight","None",0,"Hold plank line on forearms keeping neutral neck."],
+            ["M",2,"Planks","Plank Knee to Elbow","Bodyweight","None",1,"Draw right knee to right elbow hold 1s."],
+            ["M",2,"Planks","Plank Cross-Body Knee Tuck","Bodyweight","None",1,"Drive knee across body toward opposite elbow."],
+            ["M",2,"Planks","Bear Plank Knee Taps","Bodyweight","None",0,"Hover knees 1 inch tap knees lightly to mat."],
+            ["M",3,"Planks","Leg Pull Front (Plank Single-Leg Lift)","Bodyweight","None",1,"High plank lift single leg straight up without arching back."],
+            ["M",3,"Planks","Forearm Plank Body Saw","Bodyweight","Yoga Block",0,"Forearm plank rock body forward and back over toes."],
+            ["M",3,"Planks","Plank Jacks","Bodyweight","None",0,"Jump feet wide and together while holding plank alignment."],
+            ["M",3,"Planks","Forearm Plank to High Plank Commandos","Bodyweight","None",1,"Walk up to hands one at a time lower down to forearms."],
+            ["M",3,"Planks","Plank Pike Ups","Bodyweight","None",0,"Lift hips high to ceiling from plank into downward pike."],
+            ["M",1,"Seated","Spine Stretch Forward","Bodyweight","None",0,"Sit tall legs extended peel spine forward into deep C-curve."],
+            ["M",1,"Seated","The Seal","Bodyweight","None",0,"Hold ankles through legs clap feet 3x."],
+            ["M",1,"Seated","Seated Mermaid Stretch","Bodyweight","None",1,"Z-sit posture reach top arm laterally overhead."],
+            ["M",1,"Seated","Seated Cross-Legged Twist","Bodyweight","Magic Circle",1,"Rotate torso right and left holding circle at chest."],
+            ["M",1,"Seated","Seated Butterfly Fold","Bodyweight","None",0,"Soles of feet together fold torso forward over legs."],
+            ["M",2,"Seated","Saw","Bodyweight","None",1,"Sit tall legs wide rotate torso."],
+            ["M",2,"Seated","Spine Twist","Bodyweight","None",1,"Sit tall arms wide twist upper body right and left 2 pulses."],
+            ["M",2,"Seated","Open Leg Rocker","Bodyweight","None",0,"Hold ankles in wide V-sit roll back to shoulders."],
+            ["M",3,"Seated","Neck Pull","Bodyweight","None",0,"Hands behind head roll down and roll up with flat back finish."],
+            ["M",3,"Seated","Boomerang","Bodyweight","None",0,"Roll over cross legs."],
+            ["M",1,"Short Box","Seated Roll-Back C-Curve","Bodyweight","None",0,"Sit tall scoop lower abs to roll back 45°."],
+            ["M",1,"Short Box","Seated Roll-Back with Pilates Ball","Bodyweight","Yoga Ball",0,"Ball behind sacrum pulse lower abs into ball support."],
+            ["M",1,"Short Box","Seated Spine Stacking","Bodyweight","None",0,"Articulate spine down to mat re-stack bone-by-bone."],
+            ["M",2,"Short Box","Seated Flat Back Hinge","Bodyweight","None",0,"Sit tall hinge back from hips keeping flat spine."],
+            ["M",2,"Short Box","Seated Oblique Twist","Bodyweight","Magic Circle",1,"Hold circle at chest rotate torso left and right in hinge."],
+            ["M",2,"Short Box","Seated Side-to-Side Reach","Bodyweight","None",1,"Lateral flexion of spine right and left while seated tall."],
+            ["M",2,"Short Box","Seated Tree Hamstring Stretch","Bodyweight","None",1,"Climb up single leg extend back over mat with control."],
+            ["M",2,"Short Box","Seated Bow & Arrow Twist","Bodyweight","Resistance Band",1,"Pull band back like bow and arrow while rotating upper body."],
+            ["M",3,"Short Box","Seated Around-the-World Circle","Bodyweight","None",0,"Circle torso smoothly through roll-back side bend."],
+            ["M",3,"Short Box","Seated Single-Leg Hinge","Bodyweight","None",1,"Extend one leg straight forward hinge back with flat spine."],
+            ["M",1,"Side-Lying","Side Kick Series: Front & Back","Bodyweight","None",1,"Lie on side swing top leg forward twice."],
+            ["M",1,"Side-Lying","Side Kick Series: Up & Down","Bodyweight","None",1,"Kick top leg high to ceiling lower down resisting gravity."],
+            ["M",1,"Side-Lying","Side Kick Series: Leg Circles","Bodyweight","None",1,"Draw small precise circles with top leg in both directions."],
+            ["M",1,"Side-Lying","Side Clamshells","Bodyweight","Yoga Ball",1,"Knees bent 90° rotate top knee open while keeping heels glued."],
+            ["M",1,"Side-Lying","Side-Lying Inner Thigh Lifts","Bodyweight","None",1,"Cross top foot over lift bottom straight leg off mat."],
+            ["M",2,"Side-Lying","Side-Lying Bicycle","Bodyweight","None",1,"Pedal top leg forward and backward with stable torso."],
+            ["M",2,"Side-Lying","Side Plank Hold on Forearm","Bodyweight","None",1,"Hold rigid side plank line stacking hips and feet."],
+            ["M",2,"Side-Lying","Side-Lying Fire Hydrant Pulse","Bodyweight","Resistance Band",1,"Band around knees pulse top knee open in side-lying pose."],
+            ["M",3,"Side-Lying","Side Plank Hip Dips","Bodyweight","None",1,"Lower bottom hip 2 inches from floor lift up with obliques."],
+            ["M",3,"Side-Lying","Side-Lying Banana Lift","Bodyweight","None",0,"Lie on side float both legs and upper torso off mat together."],
+            ["M",1,"Spine Mobility","Cat-Cow Articulation","Bodyweight","None",0,"Quadruped roll spine through flexion and extension."],
+            ["M",1,"Spine Mobility","Thread the Needle Stretch","Bodyweight","None",1,"Quadruped slide arm under torso to stretch upper back spine."],
+            ["M",1,"Spine Mobility","Supine Spinal Twist","Bodyweight","None",1,"Supine drop bent knees to right side."],
+            ["M",1,"Spine Mobility","Bridging Spine Roll Down","Bodyweight","None",0,"Melt upper back middle back."],
+            ["M",1,"Spine Mobility","Side-Lying Thoracic Book Openings","Bodyweight","None",1,"Lie on side open top arm wide to floor behind back."],
+            ["M",2,"Spine Mobility","Roll Up","Bodyweight","Magic Circle",0,"Roll up through spine reach past toes in long C-curve."],
+            ["M",2,"Spine Mobility","Spine Twist with Arms Extended","Bodyweight","None",1,"Sit tall rotate upper body side to side in slow motion."],
+            ["M",2,"Spine Mobility","Swan Extension with Arm Reach","Bodyweight","None",0,"Prone press up into upper back arch."],
+            ["M",3,"Spine Mobility","Roll Over","Bodyweight","None",0,"Supine lift straight legs overhead to floor behind head."],
+            ["M",3,"Spine Mobility","Jackknife","Bodyweight","None",0,"Roll legs overhead lift legs straight up to ceiling."],
+            ["M",1,"Standing","Standing Roll Down","Bodyweight","None",0,"Soft knees roll down spine bone-by-bone to touch toes."],
+            ["M",1,"Standing","Standing Side Legs Lift","Bodyweight","None",1,"Stand tall lift active leg laterally to side."],
+            ["M",1,"Standing","Standing Arm Presses with Band","Bodyweight","Resistance Band",0,"Stand on band press handles overhead with stable posture."],
+            ["M",1,"Standing","Standing Plié Squat Pulses","Bodyweight","None",0,"Turn toes out 45° pulse at bottom of wide squat range."],
+            ["M",1,"Standing","Standing Calf Raise & Balance","Bodyweight","None",0,"Lift heels high balance on balls of feet 3 seconds."],
+            ["M",2,"Standing","Standing Single-Leg Balance Clock","Bodyweight","Yoga Block",1,"Stand on block tap active toe forward."],
+            ["M",2,"Standing","Standing Curtsy Lunge","Bodyweight","None",1,"Step back diagonally sink into glute."],
+            ["M",2,"Standing","Standing Single-Leg Knee Drive","Bodyweight","None",1,"Balance on one foot drive opposite knee to chest rapidly."],
+            ["M",2,"Standing","Standing Saw","Bodyweight","None",1,"Feet wide rotate torso."],
+            ["M",2,"Standing","Standing Woodchopper Twist","Bodyweight","Yoga Ball",1,"Hold ball rotate diagonally from high shoulder to opposite hip."]
+        ];
+
+        window.loadCompressedRepertoire = function() {
+            window.EXERCISES_DATABASE = window.FULL_COMPRESSED_REPERTOIRE.map((item, idx) => ({
+                id: `ex_${idx + 1}`,
+                apparatus: item[0] === 'M' ? 'mat' : 'reformer',
+                level: item[1] === 1 ? 'beginner' : item[1] === 2 ? 'intermediate' : 'advanced',
+                category: item[2],
+                name: item[3],
+                spring: item[4],
+                prop: item[5],
+                unilateral: item[6] === 1,
+                cue: item[7]
+            }));
+            window.generateDailyRoutine();
+            window.renderLibraryTable();
+            window.renderBuilderBank();
+        };
+
+        // Parse CSV String Helper
+        window.processCSVText = function(csvText) {
+            const lines = csvText.split(/\r?\n/);
+            const parsedDb = [];
+            for (let i = 1; i < lines.length; i++) {
+                if (!lines[i].trim()) continue;
+                const cols = window.parseCSVLine(lines[i]);
+                if (cols.length >= 7) {
+                    const app = (cols[0] || 'Reformer').toLowerCase();
+                    const levelRaw = (cols[1] || 'Level 1').toLowerCase();
+                    let lvl = 'beginner';
+                    if (levelRaw.includes('2') || levelRaw.includes('interm')) lvl = 'intermediate';
+                    if (levelRaw.includes('3') || levelRaw.includes('adv')) lvl = 'advanced';
+
+                    const isUnilateral = (cols[6] || '').toLowerCase() === 'unilateral';
+
+                    parsedDb.push({
+                        id: `ex_${i}`,
+                        apparatus: app.includes('mat') ? 'mat' : 'reformer',
+                        level: lvl,
+                        category: cols[2] || 'General',
+                        name: cols[3] || 'Exercise',
+                        spring: cols[4] || 'None',
+                        prop: cols[5] || 'None',
+                        unilateral: isUnilateral,
+                        cue: cols[7] || cols[6] || 'Execute with control.'
+                    });
+                }
+            }
+            if (parsedDb.length > 0) {
+                window.EXERCISES_DATABASE = parsedDb;
+                try { localStorage.setItem('trl_custom_csv', csvText); } catch (e) {}
+                window.generateDailyRoutine();
+                window.renderLibraryTable();
+                window.renderBuilderBank();
+            }
+        };
+
+        // Persist current database back to CSV in localStorage
+        window.syncDatabaseToStorage = function() {
+            const header = `"Apparatus","Skill Level","Category","Exercise Name","Spring Tension","Prop","Type","Primary Form & Technique Cue"`;
+            const rows = window.EXERCISES_DATABASE.map(ex => {
+                const app = ex.apparatus === 'mat' ? 'Mat' : 'Reformer';
+                const lvl = ex.level === 'beginner' ? 'Level 1' : ex.level === 'intermediate' ? 'Level 2' : 'Level 3';
+                const type = ex.unilateral ? 'Unilateral' : 'Bilateral';
+                const escape = str => `"${String(str || '').replace(/"/g, '""')}"`;
+                return [escape(app), escape(lvl), escape(ex.category), escape(ex.name), escape(ex.spring), escape(ex.prop), escape(type), escape(ex.cue)].join(',');
+            });
+            try { localStorage.setItem('trl_custom_csv', [header, ...rows].join('\n')); } catch (e) {}
+            window.generateDailyRoutine();
+            window.renderLibraryTable();
+            window.renderBuilderBank();
+        };
+
+        // Admin Mode Authentication & Controls
+        window.toggleAdminMode = function() {
+            if (window.isAdminMode) {
+                window.isAdminMode = false;
+                window.updateAdminUI();
+                window.renderLibraryTable();
+            } else {
+                const input = document.getElementById('admin-passcode-input');
+                const err = document.getElementById('admin-auth-error');
+                if (input) input.value = '';
+                if (err) err.classList.add('hidden');
+                document.getElementById('modal-admin-auth')?.classList.remove('hidden');
+                setTimeout(() => input?.focus(), 100);
+            }
+        };
+
+        window.closeAdminAuthModal = function() {
+            document.getElementById('modal-admin-auth')?.classList.add('hidden');
+        };
+
+        window.verifyAdminPasscode = function() {
+            const input = document.getElementById('admin-passcode-input');
+            const err = document.getElementById('admin-auth-error');
+            const val = (input?.value || '').trim();
+            if (val === window.ADMIN_PASSCODE || val.toUpperCase() === 'REFORM') {
+                window.isAdminMode = true;
+                window.closeAdminAuthModal();
+                window.updateAdminUI();
+                window.renderLibraryTable();
+            } else {
+                if (err) err.classList.remove('hidden');
+            }
+        };
+
+        window.updateAdminUI = function() {
+            const btn = document.getElementById('btn-admin-toggle');
+            const addBtn = document.getElementById('btn-admin-add');
+            const thActions = document.getElementById('th-admin-actions');
+            if (!btn) return;
+
+            if (window.isAdminMode) {
+                btn.className = "px-3 py-1.5 rounded-xl bg-peach-500 text-white font-extrabold text-xs transition shadow-sm flex items-center space-x-1.5";
+                btn.innerHTML = `<i data-lucide="unlock" class="w-3.5 h-3.5"></i><span>Exit Admin Mode</span>`;
+                addBtn?.classList.remove('hidden');
+                thActions?.classList.remove('hidden');
+            } else {
+                btn.className = "px-3 py-1.5 rounded-xl bg-ivory-100 dark:bg-stone-800 border border-ivory-200 dark:border-stone-700 hover:border-peach-500 text-ivory-900 dark:text-ivory-100 font-extrabold text-xs transition flex items-center space-x-1.5";
+                btn.innerHTML = `<i data-lucide="lock" class="w-3.5 h-3.5 text-peach-500"></i><span>Admin Mode</span>`;
+                addBtn?.classList.add('hidden');
+                thActions?.classList.add('hidden');
+            }
+            lucide.createIcons();
+        };
+
+        window.openAddExerciseModal = function() {
+            document.getElementById('ex-form-title').innerText = "Add New Exercise";
+            document.getElementById('ex-form-id').value = "";
+            document.getElementById('ex-form-apparatus').value = window.primaryEquipment || "reformer";
+            document.getElementById('ex-form-level').value = "beginner";
+            document.getElementById('ex-form-category').value = "Footwork";
+            document.getElementById('ex-form-name').value = "";
+            document.getElementById('ex-form-spring').value = "2 Red";
+            document.getElementById('ex-form-prop').value = "None";
+            document.getElementById('ex-form-unilateral').checked = false;
+            document.getElementById('ex-form-cue').value = "";
+            document.getElementById('modal-exercise-form')?.classList.remove('hidden');
+        };
+
+        window.openEditExerciseModal = function(exId) {
+            const ex = window.EXERCISES_DATABASE.find(e => e.id === exId);
+            if (!ex) return;
+            document.getElementById('ex-form-title').innerText = "Edit Exercise";
+            document.getElementById('ex-form-id').value = ex.id;
+            document.getElementById('ex-form-apparatus').value = ex.apparatus;
+            document.getElementById('ex-form-level').value = ex.level;
+            document.getElementById('ex-form-category').value = ex.category;
+            document.getElementById('ex-form-name').value = ex.name;
+            document.getElementById('ex-form-spring').value = ex.spring;
+            document.getElementById('ex-form-prop').value = ex.prop || "None";
+            document.getElementById('ex-form-unilateral').checked = !!ex.unilateral;
+            document.getElementById('ex-form-cue').value = ex.cue;
+            document.getElementById('modal-exercise-form')?.classList.remove('hidden');
+        };
+
+        window.closeExerciseFormModal = function() {
+            document.getElementById('modal-exercise-form')?.classList.add('hidden');
+        };
+
+        window.saveExerciseForm = function() {
+            const id = document.getElementById('ex-form-id').value;
+            const name = document.getElementById('ex-form-name').value.trim();
+            if (!name) return;
+
+            const updatedObj = {
+                id: id || `ex_${Date.now()}`,
+                apparatus: document.getElementById('ex-form-apparatus').value,
+                level: document.getElementById('ex-form-level').value,
+                category: document.getElementById('ex-form-category').value.trim() || "General",
+                name: name,
+                spring: document.getElementById('ex-form-spring').value.trim() || "None",
+                prop: document.getElementById('ex-form-prop').value,
+                unilateral: document.getElementById('ex-form-unilateral').checked,
+                cue: document.getElementById('ex-form-cue').value.trim() || "Execute with control."
+            };
+
+            if (id) {
+                const idx = window.EXERCISES_DATABASE.findIndex(e => e.id === id);
+                if (idx !== -1) window.EXERCISES_DATABASE[idx] = updatedObj;
+            } else {
+                window.EXERCISES_DATABASE.unshift(updatedObj);
+            }
+
+            window.closeExerciseFormModal();
+            window.syncDatabaseToStorage();
+        };
+
+        window.deleteExerciseById = function(exId) {
+            window.EXERCISES_DATABASE = window.EXERCISES_DATABASE.filter(e => e.id !== exId);
+            window.syncDatabaseToStorage();
+        };
+
+        // Safe CSV Loader (Links pilates_repertoire_library.csv, Local Storage & Full 400+ Embedded Repertoire)
+        window.loadDatabaseFromCSV = function() {
+            let savedCsv = null;
+            try { savedCsv = localStorage.getItem('trl_custom_csv'); } catch (e) {}
+            
+            if (savedCsv) {
+                const lines = savedCsv.split(/\r?\n/).filter(l => l.trim());
+                if (lines.length > 50) {
+                    window.processCSVText(savedCsv);
+                    return;
+                }
+            }
+
+            // Safely check if running inside a blob: or file: sandbox where relative fetch fails
+            if (window.location.protocol === 'blob:' || window.location.protocol === 'file:') {
+                window.loadCompressedRepertoire();
+                return;
+            }
+
+            fetch('pilates_repertoire_library.csv')
+                .then(res => {
+                    if (!res.ok) throw new Error("pilates_repertoire_library.csv not found");
+                    return res.text();
+                })
+                .then(csvText => window.processCSVText(csvText))
+                .catch(() => {
+                    // Fallback seamlessly to the full 400+ embedded repertoire
+                    window.loadCompressedRepertoire();
+                });
+        };
+
+        window.renderPropBadge = function(propStr) {
+            if (!propStr || propStr === 'None' || propStr === 'Bodyweight') {
+                return `<span class="inline-flex items-center space-x-1 text-mint-600 font-bold"><i data-lucide="check" class="w-3.5 h-3.5"></i><span>Prop-Free</span></span>`;
+            }
+            const lower = propStr.toLowerCase();
+            const items = [];
+            if (lower.includes('box')) items.push({ name: 'Box', icon: 'package', color: 'text-sage-500' });
+            if (lower.includes('jumpboard')) items.push({ name: 'Jumpboard', icon: 'activity', color: 'text-peach-500' });
+            if (lower.includes('ball')) items.push({ name: 'Ball', icon: 'disc', color: 'text-mint-500' });
+            if (lower.includes('circle') || lower.includes('ring')) items.push({ name: 'Circle', icon: 'circle', color: 'text-amber-500' });
+            if (lower.includes('block')) items.push({ name: 'Block', icon: 'square', color: 'text-blue-500' });
+            if (lower.includes('band')) items.push({ name: 'Band', icon: 'minus', color: 'text-purple-500' });
+            if (items.length === 0) return `<span class="font-bold">${propStr}</span>`;
+            return items.map(it => `<span class="inline-flex items-center space-x-1 bg-ivory-100 px-2 py-0.5 rounded-md border border-ivory-200 text-ivory-900"><i data-lucide="${it.icon}" class="w-3.5 h-3.5 ${it.color}"></i><span>${it.name}</span></span>`).join(' ');
+        };
+
+        window.generateDailyRoutine = function() {
+            if (!window.EXERCISES_DATABASE || window.EXERCISES_DATABASE.length === 0) return;
+            let seed = 0; for (let i = 0; i < window.currentDateStr.length; i++) seed += window.currentDateStr.charCodeAt(i) * (i + 1);
+            const seededRandom = () => { const x = Math.sin(seed++) * 10000; return x - Math.floor(x); };
+            
+            const appMoves = window.EXERCISES_DATABASE.filter(ex => ex.apparatus === window.primaryEquipment);
+            const isPropAllowed = ex => {
+                const p = (ex.prop || '').toLowerCase();
+                if (p === 'none' || p === '') return true;
+                if (p.includes('box') && !window.equipmentAvailable.box) return false;
+                if (p.includes('jumpboard') && !window.equipmentAvailable.jumpboard) return false;
+                if (p.includes('ball') && !window.equipmentAvailable.ball) return false;
+                if (p.includes('circle') && !window.equipmentAvailable.circle) return false;
+                if (p.includes('block') && !window.equipmentAvailable.block) return false;
+                if (p.includes('band') && !window.equipmentAvailable.band) return false;
+                return true;
+            };
+            const filteredMoves = appMoves.filter(isPropAllowed);
+
+            // Mandatory Categories Rules
+            let mandatoryCategories = [];
+            if (window.primaryEquipment === 'reformer') {
+                mandatoryCategories = ["Footwork", "Arms & Upper Body", "Abs/Core"];
+            } else {
+                mandatoryCategories = ["Abs/Core", "Arms", "Legs & Glutes"];
+            }
+
+            const allCategories = Array.from(new Set(filteredMoves.map(m => m.category)));
+            let actualMandatory = [];
+            mandatoryCategories.forEach(mand => {
+                let match = allCategories.find(c => c === mand) || allCategories.find(c => c.includes(mand.split(' ')[0]));
+                if (match) actualMandatory.push(match);
+            });
+            actualMandatory = [...new Set(actualMandatory)];
+
+            let remainingCategories = allCategories.filter(c => !actualMandatory.includes(c));
+            for (let i = remainingCategories.length - 1; i > 0; i--) {
+                const j = Math.floor(seededRandom() * (i + 1));
+                [remainingCategories[i], remainingCategories[j]] = [remainingCategories[j], remainingCategories[i]];
+            }
+
+            const selectedCategories = actualMandatory.concat(remainingCategories.slice(0, 6 - actualMandatory.length));
+            const movesPerBlock = Math.ceil((window.currentDuration === 45 ? 25 : 20) / 6);
+
+            const workoutBlocks = [];
+            selectedCategories.forEach((cat, idx) => {
+                let catPool = filteredMoves.filter(m => m.category === cat);
+                if (catPool.length === 0) catPool = appMoves.filter(m => m.category === cat);
+                for (let i = catPool.length - 1; i > 0; i--) {
+                    const j = Math.floor(seededRandom() * (i + 1));
+                    [catPool[i], catPool[j]] = [catPool[j], catPool[i]];
+                }
+                workoutBlocks.push({ blockIndex: idx + 1, categoryName: cat, exercises: catPool.slice(0, movesPerBlock) });
+            });
+
+            window.currentWorkoutBlocks = workoutBlocks;
+            window.renderDailyBoard();
+        };
+
+        window.renderDailyBoard = function() {
+            const container = document.getElementById('routine-cards-container');
+            if (!container) return;
+            if (!window.currentWorkoutBlocks || window.currentWorkoutBlocks.length === 0) return;
+
+            container.innerHTML = window.currentWorkoutBlocks.map(block => `
+                <div class="bg-white dark:bg-darkbg-800 rounded-3xl p-4 sm:p-5 border border-ivory-200 dark:border-stone-800 space-y-3 shadow-sm">
+                    <div class="flex items-center justify-between border-b border-ivory-200 dark:border-stone-700 pb-2.5">
+                        <div class="flex items-center space-x-2">
+                            <span class="px-2.5 py-1 rounded-full bg-peach-500 text-white font-black text-[10px] uppercase">Block ${block.blockIndex}</span>
+                            <h3 class="text-sm font-extrabold text-ivory-900 dark:text-ivory-50">${block.categoryName}</h3>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        ${block.exercises.map(ex => `
+                            <div class="p-3 rounded-2xl bg-ivory-50 dark:bg-stone-800/80 border border-ivory-200 dark:border-stone-700/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+                                <div class="space-y-1">
+                                    <div class="flex items-center space-x-2">
+                                        <h4 class="text-xs font-bold text-ivory-900 dark:text-ivory-100">${ex.name}</h4>
+                                        ${ex.unilateral ? `<span class="px-2 py-0.5 rounded bg-peach-100 text-peach-600 font-extrabold text-[9px] uppercase">Unilateral</span>` : ''}
+                                    </div>
+                                    <p class="text-[11px] text-ivory-800 dark:text-ivory-300 font-medium">${ex.cue}</p>
+                                </div>
+                                <div class="flex items-center space-x-2 text-[10px] font-bold flex-shrink-0">
+                                    <span class="px-2 py-1 rounded-lg bg-ivory-100 text-peach-600">${ex.spring}</span>
+                                    ${window.renderPropBadge(ex.prop)}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        };
+
+        window.renderLibraryTable = function() {
+            const tbody = document.getElementById('library-table-body');
+            if (!tbody) return;
+            const search = (document.getElementById('library-search')?.value || '').toLowerCase();
+            const appF = document.getElementById('library-app-filter')?.value || 'all';
+            const catF = document.getElementById('library-cat-filter')?.value || 'all';
+            const lvlF = document.getElementById('library-lvl-filter')?.value || 'all';
+            const propF = document.getElementById('library-prop-filter')?.value || 'all';
+
+            const filtered = window.EXERCISES_DATABASE.filter(ex => {
+                if (appF !== 'all' && ex.apparatus !== appF) return false;
+                if (catF !== 'all' && ex.category !== catF) return false;
+                if (lvlF !== 'all' && ex.level !== lvlF) return false;
+                if (propF !== 'all' && !ex.prop.toLowerCase().includes(propF.toLowerCase())) return false;
+                if (search && !ex.name.toLowerCase().includes(search) && !ex.cue.toLowerCase().includes(search)) return false;
+                return true;
+            });
+
+            document.getElementById('library-count-indicator').innerText = `Showing ${filtered.length} of ${window.EXERCISES_DATABASE.length} Movements`;
+            
+            tbody.innerHTML = filtered.map(ex => `
+                <tr class="hover:bg-ivory-50 dark:hover:bg-stone-800/50 transition border-b border-ivory-100 dark:border-stone-800">
+                    <td class="p-3 font-bold uppercase text-[10px] text-sage-600">${ex.apparatus}</td>
+                    <td class="p-3 capitalize font-bold text-peach-600">${ex.level}</td>
+                    <td class="p-3 font-extrabold text-ivory-900 dark:text-white">${ex.category}</td>
+                    <td class="p-3 font-bold text-ivory-900 dark:text-ivory-100">
+                        ${ex.name}
+                        ${ex.unilateral ? '<span class="ml-1.5 px-1.5 py-0.5 rounded bg-peach-100 text-peach-600 text-[9px] font-extrabold uppercase">Unilateral</span>' : ''}
+                    </td>
+                    <td class="p-3 font-semibold text-peach-600">${ex.spring}</td>
+                    <td class="p-3">${window.renderPropBadge(ex.prop)}</td>
+                    <td class="p-3 font-medium text-ivory-800 dark:text-ivory-300 max-w-xs">${ex.cue}</td>
+                    ${window.isAdminMode ? `
+                        <td class="p-3 text-center whitespace-nowrap">
+                            <div class="inline-flex items-center space-x-1.5">
+                                <button onclick="window.openEditExerciseModal('${ex.id}')" class="px-2.5 py-1 rounded-lg bg-sage-50 dark:bg-sage-600/20 text-sage-600 dark:text-sage-400 hover:bg-sage-500 hover:text-white font-extrabold text-[11px] transition">Edit</button>
+                                <button onclick="window.deleteExerciseById('${ex.id}')" class="px-2.5 py-1 rounded-lg bg-red-50 dark:bg-red-500/20 text-red-600 dark:text-red-400 hover:bg-red-500 hover:text-white font-extrabold text-[11px] transition">Delete</button>
+                            </div>
+                        </td>
+                    ` : ''}
+                </tr>
+            `).join('');
+            lucide.createIcons();
+        };
+
+        window.filterLibrary = function() { window.renderLibraryTable(); };
+
+        // Custom Workout Builder Functions
+        window.renderBuilderBank = function() {
+            const bank = document.getElementById('builder-bank');
+            if (!bank) return;
+            const search = (document.getElementById('builder-search')?.value || '').toLowerCase();
+            const filtered = window.EXERCISES_DATABASE.filter(ex => {
+                if (ex.apparatus !== window.primaryEquipment) return false;
+                if (search && !ex.name.toLowerCase().includes(search) && !ex.category.toLowerCase().includes(search)) return false;
+                return true;
+            });
+
+            bank.innerHTML = filtered.slice(0, 60).map(ex => `
+                <div class="bg-white dark:bg-darkbg-800 p-3.5 rounded-2xl border border-ivory-200 dark:border-stone-800 flex items-center justify-between gap-2 shadow-sm">
+                    <div class="space-y-0.5 min-w-0">
+                        <div class="flex items-center space-x-1.5">
+                            <span class="text-[9px] font-black uppercase text-sage-600 dark:text-sage-400">${ex.category}</span>
+                            ${ex.unilateral ? '<span class="px-1.5 py-0.2 rounded bg-peach-100 text-peach-600 text-[8px] font-extrabold uppercase">Unilateral</span>' : ''}
+                        </div>
+                        <h4 class="text-xs font-bold text-ivory-900 dark:text-white truncate">${ex.name}</h4>
+                        <p class="text-[10px] text-peach-600 font-semibold">${ex.spring}</p>
+                    </div>
+                    <button onclick="window.addToCustomBuilder('${ex.id}')" class="px-3 py-1.5 rounded-xl bg-sage-50 dark:bg-sage-600/20 text-sage-600 dark:text-sage-400 hover:bg-sage-500 hover:text-white font-extrabold text-xs transition flex-shrink-0">
+                        + Add
+                    </button>
+                </div>
+            `).join('');
+        };
+
+        window.addToCustomBuilder = function(exId) {
+            const ex = window.EXERCISES_DATABASE.find(e => e.id === exId);
+            if (!ex) return;
+            window.customBuilderQueue.push(ex);
+            window.renderBuilderQueue();
+        };
+
+        window.removeFromCustomBuilder = function(idx) {
+            window.customBuilderQueue.splice(idx, 1);
+            window.renderBuilderQueue();
+        };
+
+        window.renderBuilderQueue = function() {
+            const queueEl = document.getElementById('builder-queue');
+            if (!queueEl) return;
+            if (window.customBuilderQueue.length === 0) {
+                queueEl.innerHTML = `<span class="text-xs text-ivory-800 dark:text-ivory-300 font-medium italic w-full text-center">No exercises added yet. Click "+ Add" below.</span>`;
+                return;
+            }
+            queueEl.innerHTML = window.customBuilderQueue.map((ex, idx) => `
+                <div class="inline-flex items-center space-x-1.5 bg-white dark:bg-stone-900 px-3 py-1.5 rounded-xl border border-ivory-200 dark:border-stone-700 text-xs font-bold shadow-sm">
+                    <span class="text-peach-600 font-black">${idx + 1}.</span>
+                    <span class="text-ivory-900 dark:text-white">${ex.name}</span>
+                    <button onclick="window.removeFromCustomBuilder(${idx})" class="text-stone-400 hover:text-red-500 ml-1 font-black">&times;</button>
+                </div>
+            `).join('');
+        };
+
+        window.startCustomWorkout = function() {
+            if (window.customBuilderQueue.length === 0) {
+                const queueEl = document.getElementById('builder-queue');
+                if (queueEl) queueEl.innerHTML = `<span class="text-xs text-peach-600 font-extrabold w-full text-center">Please add at least one exercise to your Custom Workout first!</span>`;
+                return;
+            }
+            window.playerActiveList = [...window.customBuilderQueue];
+            window.playerIndex = 0;
+            document.getElementById('view-player')?.classList.remove('hidden');
+            window.loadPlayerExercise();
+        };
+
+        window.switchView = function(vName) {
+            ['daily', 'library', 'builder'].forEach(v => {
+                document.getElementById(`view-${v}`)?.classList.add('hidden');
+                const tab = document.getElementById(`tab-${v}`);
+                if (tab) tab.className = "px-3.5 py-2 rounded-xl text-xs font-extrabold transition text-ivory-800 dark:text-ivory-200 hover:bg-ivory-100 dark:hover:bg-stone-800 flex-shrink-0 min-h-[38px]";
+                const mobTab = document.getElementById(`mob-tab-${v}`);
+                if (mobTab) mobTab.className = "flex flex-col items-center justify-center space-y-0.5 text-ivory-800 dark:text-ivory-300 hover:text-peach-500 transition py-1 px-1.5 min-w-[50px]";
+            });
+            document.getElementById(`view-${vName}`)?.classList.remove('hidden');
+            const aTab = document.getElementById(`tab-${vName}`);
+            if (aTab) aTab.className = "px-3.5 py-2 rounded-xl text-xs font-extrabold transition bg-peach-500 text-white shadow-sm flex-shrink-0 min-h-[38px]";
+            const aMobTab = document.getElementById(`mob-tab-${vName}`);
+            if (aMobTab) aMobTab.className = "flex flex-col items-center justify-center space-y-0.5 text-peach-500 font-extrabold transition py-1 px-1.5 min-w-[50px]";
+            if (vName === 'library') window.renderLibraryTable();
+            if (vName === 'builder') window.renderBuilderBank();
+        };
+
+        window.startWorkout = function() {
+            let activeList = [];
+            if (window.currentWorkoutBlocks) window.currentWorkoutBlocks.forEach(b => activeList.push(...b.exercises));
+            if (activeList.length === 0) return;
+            window.playerActiveList = activeList; window.playerIndex = 0;
+            document.getElementById('view-player')?.classList.remove('hidden');
+            window.loadPlayerExercise();
+        };
+
+        window.exitWorkout = function() {
+            document.getElementById('view-player')?.classList.add('hidden');
+            window.pauseTimer();
+        };
+
+        window.speakCue = function(text) {
+            if (window.audioMode === 'none' || !('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.rate = 0.95; window.speechSynthesis.speak(utter);
+        };
+
+        window.loadPlayerExercise = function() {
+            const ex = window.playerActiveList[window.playerIndex];
+            if (!ex) return;
+            document.getElementById('player-step-counter').innerText = `Move ${window.playerIndex + 1} / ${window.playerActiveList.length}`;
+            document.getElementById('player-category-name').innerText = ex.category;
+            document.getElementById('player-exercise-title').innerText = ex.name;
+            document.getElementById('player-spring-badge').innerText = ex.spring;
+            document.getElementById('player-form-cue').innerText = ex.cue;
+            
+            const propBadge = document.getElementById('player-prop-badge');
+            if (propBadge) propBadge.innerHTML = window.renderPropBadge(ex.prop);
+
+            // Render dynamic animated SVG illustration
+            window.renderPlayerGraphic(ex);
+
+            document.getElementById('side-swap-overlay')?.classList.add('hidden');
+            if (ex.unilateral) { 
+                window.timerSeconds = 30; 
+                window.timerMaxSeconds = 30;
+                window.playerPhase = 'SIDE_1'; 
+            } else { 
+                window.timerSeconds = 60; 
+                window.timerMaxSeconds = 60;
+                window.playerPhase = 'WORK_FULL'; 
+            }
+            
+            window.updateTimerDisplay();
+            let speechText = `Next exercise, ${ex.name}.`;
+            if (ex.unilateral) speechText += " This is a unilateral exercise.";
+            speechText += ` ${ex.cue}`;
+            window.speakCue(speechText);
+            window.startTimer();
+            lucide.createIcons();
+        };
+
+        window.renderPlayerGraphic = function(ex) {
+            const container = document.getElementById('player-vector-container');
+            if (!container) return;
+
+            const cat = (ex.category || '').toLowerCase();
+            const isMat = ex.apparatus === 'mat';
+
+            let svgContent = '';
+
+            if (isMat) {
+                // Mat Pilates Dynamic SVG
+                if (cat.includes('plank') || cat.includes('elephant') || cat.includes('arm') || cat.includes('cardio')) {
+                    svgContent = `
+                        <svg viewBox="0 0 320 140" class="w-full max-w-xs h-32 sm:h-40">
+                            <!-- Mat Base -->
+                            <rect x="20" y="115" width="280" height="8" rx="4" fill="#518A82" opacity="0.3"/>
+                            <!-- Animated Figure in Plank / Pike -->
+                            <g class="anim-human-breath">
+                                <circle cx="235" cy="52" r="11" fill="#F27854"/>
+                                <line x1="226" y1="60" x2="145" y2="75" stroke="#518A82" stroke-width="10" stroke-linecap="round"/>
+                                <line x1="145" y1="75" x2="75" y2="112" stroke="#518A82" stroke-width="9" stroke-linecap="round"/>
+                                <line x1="215" y1="63" x2="215" y2="112" stroke="#F27854" stroke-width="7" stroke-linecap="round"/>
+                            </g>
+                            <text x="160" y="22" text-anchor="middle" font-size="10" font-weight="800" fill="#518A82" letter-spacing="1.5">MAT ALIGNMENT &bull; CORE ENGAGED</text>
+                        </svg>`;
+                } else if (cat.includes('bridging') || cat.includes('legs') || cat.includes('glutes')) {
+                    svgContent = `
+                        <svg viewBox="0 0 320 140" class="w-full max-w-xs h-32 sm:h-40">
+                            <rect x="20" y="115" width="280" height="8" rx="4" fill="#518A82" opacity="0.3"/>
+                            <g class="anim-human-breath">
+                                <circle cx="70" cy="102" r="11" fill="#F27854"/>
+                                <line x1="82" y1="106" x2="155" y2="72" stroke="#518A82" stroke-width="10" stroke-linecap="round"/>
+                                <line x1="155" y1="72" x2="205" y2="112" stroke="#518A82" stroke-width="9" stroke-linecap="round"/>
+                                <line x1="155" y1="72" x2="225" y2="42" stroke="#F27854" stroke-width="7" stroke-linecap="round"/>
+                            </g>
+                            <text x="160" y="22" text-anchor="middle" font-size="10" font-weight="800" fill="#518A82" letter-spacing="1.5">PELVIC STABILITY &bull; GLUTE DRIVE</text>
+                        </svg>`;
+                } else {
+                    svgContent = `
+                        <svg viewBox="0 0 320 140" class="w-full max-w-xs h-32 sm:h-40">
+                            <rect x="20" y="115" width="280" height="8" rx="4" fill="#518A82" opacity="0.3"/>
+                            <g class="anim-human-breath">
+                                <circle cx="95" cy="72" r="11" fill="#F27854"/>
+                                <path d="M 103 82 Q 145 108 185 88" fill="none" stroke="#518A82" stroke-width="10" stroke-linecap="round"/>
+                                <line x1="185" y1="88" x2="245" y2="55" stroke="#518A82" stroke-width="9" stroke-linecap="round"/>
+                                <line x1="125" y1="85" x2="205" y2="68" stroke="#F27854" stroke-width="6" stroke-linecap="round"/>
+                            </g>
+                            <text x="160" y="22" text-anchor="middle" font-size="10" font-weight="800" fill="#518A82" letter-spacing="1.5">CONTROLOGY FLOW &bull; BREATH</text>
+                        </svg>`;
+                }
+            } else {
+                // Reformer Bed Dynamic SVG with Gliding Carriage
+                if (cat.includes('standing') || cat.includes('plank') || cat.includes('elephant') || cat.includes('kneeling')) {
+                    svgContent = `
+                        <svg viewBox="0 0 340 150" class="w-full max-w-sm h-32 sm:h-40">
+                            <!-- Reformer Frame -->
+                            <rect x="20" y="118" width="300" height="10" rx="5" fill="#518A82"/>
+                            <rect x="30" y="128" width="12" height="14" rx="2" fill="#43736d"/>
+                            <rect x="298" y="128" width="12" height="14" rx="2" fill="#43736d"/>
+                            <!-- Footbar -->
+                            <path d="M 45 118 L 35 80 L 52 80" fill="none" stroke="#2B2D2B" stroke-width="5" stroke-linecap="round"/>
+                            <!-- Gliding Carriage & Figure -->
+                            <g class="anim-carriage-glide">
+                                <rect x="125" y="106" width="135" height="12" rx="4" fill="#F27854"/>
+                                <rect x="242" y="90" width="12" height="16" rx="3" fill="#d95a34"/>
+                                <!-- Figure -->
+                                <circle cx="135" cy="42" r="11" fill="#F27854"/>
+                                <line x1="138" y1="53" x2="178" y2="75" stroke="#518A82" stroke-width="10" stroke-linecap="round"/>
+                                <line x1="178" y1="75" x2="215" y2="104" stroke="#518A82" stroke-width="9" stroke-linecap="round"/>
+                                <line x1="145" y1="58" x2="45" y2="80" stroke="#F27854" stroke-width="7" stroke-linecap="round"/>
+                            </g>
+                            <text x="170" y="18" text-anchor="middle" font-size="10" font-weight="800" fill="#518A82" letter-spacing="1.5">CARRIAGE CONTROL &bull; ${ex.spring.toUpperCase()}</text>
+                        </svg>`;
+                } else if (cat.includes('arms') || cat.includes('box')) {
+                    svgContent = `
+                        <svg viewBox="0 0 340 150" class="w-full max-w-sm h-32 sm:h-40">
+                            <!-- Reformer Frame -->
+                            <rect x="20" y="118" width="300" height="10" rx="5" fill="#518A82"/>
+                            <rect x="30" y="128" width="12" height="14" rx="2" fill="#43736d"/>
+                            <rect x="298" y="128" width="12" height="14" rx="2" fill="#43736d"/>
+                            <!-- Riser Post -->
+                            <line x1="305" y1="118" x2="305" y2="68" stroke="#2B2D2B" stroke-width="5" stroke-linecap="round"/>
+                            <!-- Gliding Carriage & Seated Figure -->
+                            <g class="anim-carriage-glide">
+                                <rect x="115" y="106" width="135" height="12" rx="4" fill="#F27854"/>
+                                <!-- Strap Line -->
+                                <line x1="305" y1="72" x2="145" y2="78" stroke="#7bb2aa" stroke-width="2.5" stroke-dasharray="4 2"/>
+                                <!-- Seated Figure -->
+                                <circle cx="185" cy="40" r="11" fill="#F27854"/>
+                                <line x1="185" y1="52" x2="185" y2="95" stroke="#518A82" stroke-width="10" stroke-linecap="round"/>
+                                <line x1="185" y1="95" x2="135" y2="95" stroke="#518A82" stroke-width="9" stroke-linecap="round"/>
+                                <line x1="185" y1="62" x2="145" y2="78" stroke="#F27854" stroke-width="7" stroke-linecap="round"/>
+                            </g>
+                            <text x="170" y="18" text-anchor="middle" font-size="10" font-weight="800" fill="#518A82" letter-spacing="1.5">UPPER BODY TENSION &bull; ${ex.spring.toUpperCase()}</text>
+                        </svg>`;
+                } else {
+                    // Supine Reformer (Footwork, Bridging, Feet in Straps, Abs)
+                    svgContent = `
+                        <svg viewBox="0 0 340 150" class="w-full max-w-sm h-32 sm:h-40">
+                            <!-- Reformer Frame -->
+                            <rect x="20" y="118" width="300" height="10" rx="5" fill="#518A82"/>
+                            <rect x="30" y="128" width="12" height="14" rx="2" fill="#43736d"/>
+                            <rect x="298" y="128" width="12" height="14" rx="2" fill="#43736d"/>
+                            <!-- Footbar -->
+                            <path d="M 48 118 L 38 75 L 55 75" fill="none" stroke="#2B2D2B" stroke-width="5" stroke-linecap="round"/>
+                            <!-- Gliding Carriage & Supine Figure -->
+                            <g class="anim-carriage-glide">
+                                <rect x="115" y="106" width="145" height="12" rx="4" fill="#F27854"/>
+                                <rect x="242" y="88" width="12" height="18" rx="3" fill="#d95a34"/>
+                                <!-- Supine Body -->
+                                <circle cx="225" cy="92" r="10" fill="#F27854"/>
+                                <line x1="214" y1="98" x2="145" y2="98" stroke="#518A82" stroke-width="10" stroke-linecap="round"/>
+                                <!-- Legs pressing to bar -->
+                                <polyline points="145,98 100,72 46,75" fill="none" stroke="#518A82" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+                            </g>
+                            <text x="170" y="18" text-anchor="middle" font-size="10" font-weight="800" fill="#518A82" letter-spacing="1.5">CARRIAGE GLIDE &bull; ${ex.spring.toUpperCase()}</text>
+                        </svg>`;
+                }
+            }
+
+            container.innerHTML = svgContent;
+        };
+
+        window.startTimer = function() {
+            window.pauseTimer(); window.isTimerRunning = true;
+            const playBtn = document.getElementById('btn-player-play');
+            if (playBtn) {
+                playBtn.innerHTML = `<i data-lucide="pause" class="w-7 h-7 sm:w-8 sm:h-8 fill-current"></i>`;
+                lucide.createIcons();
+            }
+            window.timerInterval = setInterval(() => {
+                window.timerSeconds--; window.updateTimerDisplay();
+                if (window.timerSeconds <= 0) window.handlePhaseCompletion();
+            }, 1000);
+        };
+        window.pauseTimer = function() { 
+            window.isTimerRunning = false; 
+            if (window.timerInterval) clearInterval(window.timerInterval); 
+            const playBtn = document.getElementById('btn-player-play');
+            if (playBtn) {
+                playBtn.innerHTML = `<i data-lucide="play" class="w-7 h-7 sm:w-8 sm:h-8 fill-current"></i>`;
+                lucide.createIcons();
+            }
+        };
+        window.toggleTimer = function() { if (window.isTimerRunning) window.pauseTimer(); else window.startTimer(); };
+
+        window.updateTimerDisplay = function() {
+            document.getElementById('timer-display-digits').innerText = `${String(Math.floor(window.timerSeconds / 60)).padStart(2, '0')}:${String(window.timerSeconds % 60).padStart(2, '0')}`;
+            document.getElementById('timer-phase-label').innerText = window.playerPhase.replace('_', ' ');
+            
+            // Update circular progress SVG ring
+            const circle = document.getElementById('timer-progress-circle');
+            if (circle && window.timerMaxSeconds) {
+                const circumference = 326.72;
+                const offset = circumference - (window.timerSeconds / window.timerMaxSeconds) * circumference;
+                circle.style.strokeDashoffset = Math.max(0, Math.min(circumference, offset));
+            }
+        };
+
+        window.handlePhaseCompletion = function() {
+            if (window.playerPhase === 'SIDE_1') {
+                window.playerPhase = 'SIDE_SWAP'; 
+                window.timerSeconds = 10;
+                window.timerMaxSeconds = 10;
+                document.getElementById('side-swap-overlay')?.classList.remove('hidden');
+                window.speakCue("10 seconds change over sides now.");
+            } else if (window.playerPhase === 'SIDE_SWAP') {
+                window.playerPhase = 'SIDE_2'; 
+                window.timerSeconds = 30;
+                window.timerMaxSeconds = 30;
+                document.getElementById('side-swap-overlay')?.classList.add('hidden');
+                window.speakCue("Begin second side.");
+            } else { window.nextExercise(); }
+        };
+
+        window.nextExercise = function() {
+            if (window.playerIndex < window.playerActiveList.length - 1) { window.playerIndex++; window.loadPlayerExercise(); } 
+            else { window.pauseTimer(); window.speakCue("Workout complete. See you next time."); window.exitWorkout(); }
+        };
+        window.prevExercise = function() { if (window.playerIndex > 0) { window.playerIndex--; window.loadPlayerExercise(); } };
+
+        window.openProfileModal = function() { document.getElementById('modal-profile')?.classList.remove('hidden'); };
+        window.closeProfileModal = function() { document.getElementById('modal-profile')?.classList.add('hidden'); };
+        window.setEquipmentMode = function(mode) {
+            window.primaryEquipment = mode;
+            const refBtn = document.getElementById('hdr-equip-reformer');
+            const matBtn = document.getElementById('hdr-equip-mat');
+            if (refBtn && matBtn) {
+                if (mode === 'reformer') {
+                    refBtn.className = "flex items-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-black transition bg-sage-500 text-white shadow-sm min-h-[36px]";
+                    matBtn.className = "flex items-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-black transition text-ivory-800 dark:text-ivory-200 hover:text-ivory-900 min-h-[36px]";
+                } else {
+                    matBtn.className = "flex items-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-black transition bg-sage-500 text-white shadow-sm min-h-[36px]";
+                    refBtn.className = "flex items-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-black transition text-ivory-800 dark:text-ivory-200 hover:text-ivory-900 min-h-[36px]";
+                }
+            }
+            window.generateDailyRoutine();
+            window.renderBuilderBank();
+        };
+        window.setDuration = function(mins) {
+            window.currentDuration = mins;
+            const b30 = document.getElementById('opt-dur-30');
+            const b45 = document.getElementById('opt-dur-45');
+            if (b30 && b45) {
+                b30.className = mins === 30 ? "py-2.5 px-3 rounded-xl border text-xs font-bold transition flex items-center justify-center space-x-1.5 bg-peach-50 border-peach-500 text-peach-600 min-h-[44px]" : "py-2.5 px-3 rounded-xl border text-xs font-bold transition flex items-center justify-center space-x-1.5 border-ivory-200 dark:border-stone-700 text-ivory-800 dark:text-ivory-200 min-h-[44px]";
+                b45.className = mins === 45 ? "py-2.5 px-3 rounded-xl border text-xs font-bold transition flex items-center justify-center space-x-1.5 bg-peach-50 border-peach-500 text-peach-600 min-h-[44px]" : "py-2.5 px-3 rounded-xl border text-xs font-bold transition flex items-center justify-center space-x-1.5 border-ivory-200 dark:border-stone-700 text-ivory-800 dark:text-ivory-200 min-h-[44px]";
+            }
+        };
+        window.setSkillLevel = function(lvl) {
+            window.userSkillLevel = lvl;
+            ['beginner', 'intermediate', 'advanced'].forEach(l => {
+                const btn = document.getElementById(`opt-lvl-${l}`);
+                if (btn) btn.className = l === lvl ? "py-2.5 px-2 rounded-xl border text-xs font-bold transition border-peach-500 bg-peach-50 text-peach-600 min-h-[40px]" : "py-2.5 px-2 rounded-xl border text-xs font-bold transition border-ivory-200 dark:border-stone-700 text-ivory-800 dark:text-ivory-200 min-h-[40px]";
+            });
+            const badge = document.getElementById('profile-badge-text');
+            if (badge) badge.innerText = lvl === 'beginner' ? 'Level 1' : lvl === 'intermediate' ? 'Level 2' : 'Level 3';
+        };
+        window.toggleEquipment = function(prop, val) {
+            window.equipmentAvailable[prop] = val;
+        };
+        window.toggleAudioMode = function() {
+            window.audioMode = window.audioMode === 'all' ? 'none' : 'all';
+            const btn = document.getElementById('btn-audio-toggle');
+            if (btn) {
+                btn.innerHTML = window.audioMode === 'all' ? `<i data-lucide="volume-2" class="w-4 h-4"></i>` : `<i data-lucide="volume-x" class="w-4 h-4"></i>`;
+                lucide.createIcons();
+            }
+        };
+        window.saveSpotifyUrl = function() {
+            const input = document.getElementById('spotify-url-input');
+            if (!input || !input.value.trim()) return;
+            let url = input.value.trim();
+            if (url.includes('open.spotify.com/') && !url.includes('/embed/')) {
+                url = url.replace('open.spotify.com/', 'open.spotify.com/embed/');
+            }
+            window.spotifyUrl = url;
+            const container = document.getElementById('player-spotify-container');
+            const iframe = document.getElementById('player-spotify-iframe');
+            if (container && iframe) {
+                iframe.src = url;
+                container.classList.remove('hidden');
+            }
+        };
+        window.saveAndApplyProfile = function() { window.generateDailyRoutine(); window.closeProfileModal(); };
+
+        window.onload = function() {
+            lucide.createIcons();
+            const quoteEl = document.getElementById('daily-quote-text');
+            if (quoteEl) quoteEl.innerText = window.DAILY_MOTIVATIONAL_QUOTES[0].quote;
+            window.loadDatabaseFromCSV();
+        };
+    </script>
+</body>
+</html>
